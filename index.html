@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>OMEN — Quality Streetwear for Him &amp; Her</title>
-<meta name="description" content="OMEN clothing: tees, joggers, shorts, crop tops for him and her, caps and singlets. Pick your size, order straight on WhatsApp.">
+<meta name="description" content="OMEN clothing: tees, crop tees, tank tops, hoodies, henley, jorts, pants, caps and jackets. Pick your size, order straight on WhatsApp.">
 <meta name="theme-color" content="#0b0b0c">
 <meta property="og:title" content="OMEN — Quality Streetwear for Him &amp; Her">
-<meta property="og:description" content="Tees, joggers, shorts, crop tops, caps and singlets. Order straight on WhatsApp.">
+<meta property="og:description" content="Tees, crop tees, tank tops, hoodies, henley, jorts, pants, caps and jackets. Order straight on WhatsApp.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' text-anchor='middle' fill='%23e63329'%3EO%3C/text%3E%3C/svg%3E">
 <style>
@@ -20,7 +20,7 @@
 :root{
   --ink:#0b0b0c; --ink-2:#141417; --ink-3:#1b1b1f;
   --bone:#f4f1ea; --muted:#b4afa4; --line:rgba(244,241,234,.12);
-  --red:#e63329; --green:#1fa855;
+  --red:#e63329; --green:#178a4a;
   --display:"Arial Black","Helvetica Neue",Impact,system-ui,sans-serif;
   --body:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
   --r:20px;
@@ -108,6 +108,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(11,11,12,.86);backdrop-f
 
 /* ---------- Sections ---------- */
 section{padding:60px 0}
+#drops{padding-bottom:28px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
 .sec-head h2{font-family:var(--display);font-weight:900;font-size:clamp(32px,8.6vw,62px);line-height:.9;letter-spacing:.005em}
 .sec-head .note{color:var(--muted);font-size:13px;max-width:21ch;text-align:right}
@@ -145,12 +146,15 @@ section{padding:60px 0}
 .shot .art{width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 @media(hover:hover){.card:hover .shot .art{transform:scale(1.06) rotate(-1.5deg)}}
 /* placeholder studio backgrounds per category */
-.shot.clothes{background:radial-gradient(120% 100% at 78% 0%,#2b2d33,#0c0c0e 72%)}
-.shot.joggers{background:radial-gradient(120% 100% at 78% 0%,#33241d,#0c0c0e 72%)}
-.shot.shorts{background:radial-gradient(120% 100% at 78% 0%,#1f2c3a,#0c0c0e 72%)}
-.shot.crop{background:radial-gradient(120% 100% at 78% 0%,#3a2030,#0c0c0e 72%)}
+.shot.tees{background:radial-gradient(120% 100% at 78% 0%,#2b2d33,#0c0c0e 72%)}
+.shot.croptees{background:radial-gradient(120% 100% at 78% 0%,#3a2030,#0c0c0e 72%)}
+.shot.tanks{background:radial-gradient(120% 100% at 78% 0%,#352b1b,#0c0c0e 72%)}
+.shot.hoodies{background:radial-gradient(120% 100% at 78% 0%,#33241d,#0c0c0e 72%)}
+.shot.henley{background:radial-gradient(120% 100% at 78% 0%,#2a332f,#0c0c0e 72%)}
+.shot.jorts{background:radial-gradient(120% 100% at 78% 0%,#1f2c3a,#0c0c0e 72%)}
+.shot.pants{background:radial-gradient(120% 100% at 78% 0%,#262a2e,#0c0c0e 72%)}
 .shot.caps{background:radial-gradient(120% 100% at 78% 0%,#243229,#0c0c0e 72%)}
-.shot.singlets{background:radial-gradient(120% 100% at 78% 0%,#352b1b,#0c0c0e 72%)}
+.shot.jackets{background:radial-gradient(120% 100% at 78% 0%,#31272a,#0c0c0e 72%)}
 .shot:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 108%,rgba(0,0,0,.55),transparent 70%);pointer-events:none}
 .shot .real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--red);color:#fff;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
@@ -368,7 +372,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 40px}
       <div class="hero-copy">
         <div>
           <p class="tag">Clean fits. Real quality. Zero cap.</p>
-          <p class="sub">Tees, joggers, shorts, crop tops, caps and singlets — made to wear every day and look right doing it.</p>
+          <p class="sub">Tees, crop tees, tank tops, hoodies, henley, jorts, pants, caps and jackets — made to wear every day and look right doing it.</p>
           <div class="hero-cta">
             <a class="btn solid" href="#drops">Shop the drops</a>
             <a class="btn wa" id="heroWa" href="#">
@@ -405,7 +409,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 40px}
       <div class="tools reveal">
         <div class="search" id="searchBox">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="search" type="search" placeholder="Search tees, joggers, caps..." aria-label="Search products" autocomplete="off">
+          <input id="search" type="search" placeholder="Search tees, hoodies, jorts, caps... aria-label="Search products" autocomplete="off">
           <button class="clr" id="clearSearch" aria-label="Clear search">✕</button>
         </div>
         <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
@@ -441,7 +445,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 40px}
       </div>
       <div class="vibe-grid">
         <article class="tile t1 reveal">
-          <div class="t-art" data-tile="tee-black"></div>
+          <div class="t-art" data-tile="tee-oversized"></div>
           <p>For him</p>
           <h3>HIM</h3>
         </article>
@@ -526,7 +530,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 40px}
         </details>
         <details>
           <summary>Do you have clothes for both guys and girls?</summary>
-          <div class="a">Yes. We have pieces tagged “Him” and “Her” — including crop tops cut for male and female fits.</div>
+          <div class="a">Yes. We have pieces tagged “Him” and “Her” — including crop tees cut for male and female fits.</div>
         </details>
       </div>
     </div>
@@ -538,17 +542,17 @@ footer{border-top:1px solid var(--line);padding:40px 0 40px}
       <div class="reveal">
         <span class="kicker">The brand</span>
         <h2>BUILT FOR<br>HIM &amp; HER.</h2>
-        <p>OMEN is a clothing brand focused on quality pieces that actually fit the way you want — from tees and joggers to shorts, crop tops, caps and singlets.</p>
+        <p>OMEN is a clothing brand focused on quality pieces that actually fit the way you want — from tees, crop tees and tank tops to hoodies, henley, jorts, pants, caps and jackets.</p>
         <p>Every order goes straight through WhatsApp so you talk to a real person, confirm your size and get your fit sorted without stress.</p>
         <div class="tags">
-          <span>Clothes</span><span>Joggers</span><span>Shorts</span><span>Crop Tops · Male</span><span>Crop Tops · Female</span><span>Caps</span><span>Singlets</span>
+          <span>Tees</span><span>Crop Tees</span><span>Tank Tops</span><span>Hoodies</span><span>Henley</span><span>Jorts</span><span>Pants</span><span>Caps</span><span>Jackets</span>
         </div>
       </div>
       <div class="about-card reveal">
         <div class="num">100%</div>
         <div class="lbl">Real people on WhatsApp</div>
         <div style="height:10px"></div>
-        <div class="num">7</div>
+        <div class="num">9</div>
         <div class="lbl">Categories · Him &amp; Her</div>
         <div style="height:16px"></div>
         <a class="btn wa block" id="aboutWa" href="#">Order on WhatsApp</a>
@@ -629,18 +633,20 @@ const CONFIG = {
      img   : photo URL/filename (e.g. "photos/tee.jpg"). "" shows the built-in studio art.
      price : a number (e.g. 12000) → shows ₦12,000 and totals work.
              null → shows "DM for price" and the total says "confirmed on WhatsApp".
-     art   : tee | oversized | longsleeve | joggers | shorts | crop | cap | singlet
+     art   : tee | oversized | crop | singlet | hoodie | henley | jorts | pants | cap | jacket
      color : garment colour   dark: true = dark fabric (light print) */
   products: [
-    { id:"tee-classic",   name:"Omen Classic Tee",       cat:"clothes",  art:"tee",       price:null, sizes:["S","M","L","XL","XXL"], badge:"Everyday", color:"#eae4d7", dark:false, img:"", desc:"Clean everyday tee with the OMEN chest print. Regular fit, easy to style." },
-    { id:"tee-oversized", name:"Omen Oversized Tee",     cat:"clothes",  art:"oversized", price:null, sizes:["M","L","XL","XXL"],       badge:"Street",   color:"#1b1b1e", dark:true,  img:"", desc:"Boxy oversized fit that drops right. Street-ready." },
-    { id:"longsleeve",    name:"Omen Long Sleeve",       cat:"clothes",  art:"longsleeve",price:null, sizes:["S","M","L","XL","XXL"], badge:"",         color:"#d9d2c2", dark:false, img:"", desc:"Long sleeve layer for cool evenings and clean fits." },
-    { id:"joggers-black", name:"Omen Joggers — Black",   cat:"joggers",  art:"joggers",   price:null, sizes:["S","M","L","XL","XXL"], badge:"Quality",  color:"#1b1b1e", dark:true,  img:"", desc:"Tapered joggers with cuffed ankles and drawstring waist." },
-    { id:"shorts",        name:"Omen Shorts",            cat:"shorts",   art:"shorts",    price:null, sizes:["S","M","L","XL","XXL"], badge:"",         color:"#22262b", dark:true,  img:"", desc:"Above-knee shorts with a clean fit for everyday wear." },
-    { id:"crop-male",     name:"Omen Crop Top — Male",   cat:"crop",     art:"crop",      price:null, sizes:["S","M","L","XL"],       badge:"Him",      color:"#1b1b1e", dark:true,  img:"", desc:"Cropped fit cut for him." },
-    { id:"crop-female",   name:"Omen Crop Top — Female", cat:"crop",     art:"crop",      price:null, sizes:["XS","S","M","L"],        badge:"Her",      color:"#e6d8c8", dark:false, img:"", desc:"Cropped fit cut for her." },
-    { id:"cap",           name:"Omen Cap",               cat:"caps",     art:"cap",       price:null, sizes:["One size"],              badge:"",         color:"#1b1b1e", dark:true,  img:"", desc:"Structured cap with the OMEN front print." },
-    { id:"singlet",       name:"Omen Singlet",           cat:"singlets", art:"singlet",   price:null, sizes:["S","M","L","XL","XXL"], badge:"",         color:"#eae4d7", dark:false, img:"", desc:"Soft vest-style singlet for gym days and relaxed days." }
+    { id:"tee-classic",   name:"Omen Classic Tee",      cat:"tees",     art:"tee",       price:null, sizes:["S","M","L","XL","XXL"], badge:"Everyday", color:"#eae4d7", dark:false, img:"", desc:"Clean everyday tee with the OMEN chest print. Regular fit, easy to style." },
+    { id:"tee-oversized", name:"Omen Oversized Tee",    cat:"tees",     art:"oversized", price:null, sizes:["M","L","XL","XXL"],       badge:"Street",   color:"#2a2c33", dark:true,  img:"", desc:"Boxy oversized fit that drops right. Street-ready." },
+    { id:"crop-male",     name:"Omen Crop Tee — Male",  cat:"croptees", art:"crop",      price:null, sizes:["S","M","L","XL"],         badge:"Him",      color:"#2a2c33", dark:true,  img:"", desc:"Cropped fit cut for him." },
+    { id:"crop-female",   name:"Omen Crop Tee — Female",cat:"croptees", art:"crop",      price:null, sizes:["XS","S","M","L"],          badge:"Her",      color:"#e6d8c8", dark:false, img:"", desc:"Cropped fit cut for her." },
+    { id:"tank",          name:"Omen Tank Top",         cat:"tanks",    art:"singlet",   price:null, sizes:["S","M","L","XL","XXL"],   badge:"",         color:"#eae4d7", dark:false, img:"", desc:"Soft vest-style tank top for gym days and relaxed days." },
+    { id:"hoodie",        name:"Omen Hoodie",           cat:"hoodies",  art:"hoodie",    price:null, sizes:["S","M","L","XL","XXL"],   badge:"Quality",  color:"#22262b", dark:true,  img:"", desc:"Heavy-feel pullover hoodie with hood, pocket and drawstrings." },
+    { id:"henley",        name:"Omen Henley",           cat:"henley",   art:"henley",    price:null, sizes:["S","M","L","XL","XXL"],   badge:"",         color:"#dfd9cc", dark:false, img:"", desc:"Henley collar with a button placket for a clean casual look." },
+    { id:"jorts",         name:"Omen Jorts",            cat:"jorts",    art:"jorts",     price:null, sizes:["S","M","L","XL","XXL"],   badge:"",         color:"#2f4a6b", dark:true,  img:"", desc:"Denim shorts cut above the knee. Rugged everyday wear." },
+    { id:"pants",         name:"Omen Pants",            cat:"pants",    art:"pants",     price:null, sizes:["S","M","L","XL","XXL"],   badge:"",         color:"#33373c", dark:true,  img:"", desc:"Straight-leg pants with a clean drape." },
+    { id:"cap",           name:"Omen Cap",              cat:"caps",     art:"cap",       price:null, sizes:["One size"],                badge:"",         color:"#2a2c33", dark:true,  img:"", desc:"Structured cap with the OMEN front print." },
+    { id:"jacket",        name:"Omen Jacket",           cat:"jackets",  art:"jacket",    price:null, sizes:["S","M","L","XL","XXL"],   badge:"",         color:"#2a2c33", dark:true,  img:"", desc:"Zip-up jacket with collar and side pockets." }
   ],
 
   /* Size guide (approximate, cm) — edit if your measurements differ */
@@ -657,12 +663,15 @@ const CONFIG = {
    ============================================================ */
 const CATS = [
   { id:"all",      label:"All" },
-  { id:"clothes",  label:"Clothes" },
-  { id:"joggers",  label:"Joggers" },
-  { id:"shorts",   label:"Shorts" },
-  { id:"crop",     label:"Crop Tops" },
+  { id:"tees",     label:"Tees" },
+  { id:"croptees", label:"Crop Tees" },
+  { id:"tanks",    label:"Tank Tops" },
+  { id:"hoodies",  label:"Hoodies" },
+  { id:"henley",   label:"Henley" },
+  { id:"jorts",    label:"Jorts" },
+  { id:"pants",    label:"Pants" },
   { id:"caps",     label:"Caps" },
-  { id:"singlets", label:"Singlets" }
+  { id:"jackets",  label:"Jackets" }
 ];
 
 const $ = s => document.querySelector(s);
@@ -680,47 +689,68 @@ function priceHTML(p){
 
 /* ---------- garment SVG art (used until real photos are added) ---------- */
 function garmentArt(p){
-  const fill = p.color || (p.dark ? "#1b1b1e" : "#eae4d7");
+  const fill = p.color || (p.dark ? "#2a2c33" : "#eae4d7");
   const ink = p.dark ? "#f4f1ea" : "#161618";
-  const stroke = p.dark ? "rgba(255,255,255,.16)" : "rgba(0,0,0,.28)";
+  const stroke = p.dark ? "rgba(255,255,255,.34)" : "rgba(0,0,0,.36)";
   const gid = "g-" + p.id;
-  const print = '<text x="100" y="' + (p.art === "cap" ? 88 : p.art === "crop" ? 98 : 112) + '" text-anchor="middle" font-family="Arial Black,Arial" font-size="12" letter-spacing="1.6" fill="' + ink + '" opacity=".85">OMEN</text>';
+  const printY = { cap:88, crop:98, hoodie:106, henley:120, jacket:114 }[p.art] || 112;
+  const print = '<text x="100" y="' + printY + '" text-anchor="middle" font-family="Arial Black,Arial" font-size="12" letter-spacing="1.6" fill="' + ink + '" opacity=".88">OMEN</text>';
+  const st = ' fill="url(#' + gid + ')" stroke="' + stroke + '" stroke-width="1.5" stroke-linejoin="round"';
+  const detail = ' fill="none" stroke="' + stroke + '" stroke-width="1.6" stroke-linecap="round"';
   let body = "";
   if (p.art === "tee" || p.art === "oversized") {
     const d = p.art === "oversized"
       ? "M66 38 H134 L178 60 L164 100 L146 86 V176 H54 V86 L36 100 L22 60 Z"
       : "M72 36 H128 L166 56 L154 92 L140 82 V164 H60 V82 L46 92 L34 56 Z";
     const nk = p.art === "oversized" ? "M82 38 Q100 54 118 38" : "M84 36 Q100 50 116 36";
-    body = '<path d="' + d + '" fill="url(#' + gid + ')" stroke="' + stroke + '" stroke-width="1.2" stroke-linejoin="round"/>' +
-           '<path d="' + nk + '" fill="none" stroke="' + stroke + '" stroke-width="2.4" stroke-linecap="round"/>' +
-           '<path d="M' + (p.art === "oversized" ? "54" : "60") + ' 152 H' + (p.art === "oversized" ? "146" : "140") + '" stroke="' + stroke + '" stroke-width="1.4" stroke-linecap="round"/>' + print;
-  } else if (p.art === "longsleeve") {
-    body = '<path d="M72 36 H128 L164 54 L152 132 L132 128 L138 84 V164 H62 V84 L68 128 L48 132 L36 54 Z" fill="url(#' + gid + ')" stroke="' + stroke + '" stroke-width="1.2" stroke-linejoin="round"/>' +
-           '<path d="M84 36 Q100 50 116 36" fill="none" stroke="' + stroke + '" stroke-width="2.4" stroke-linecap="round"/>' + print;
-  } else if (p.art === "joggers") {
-    body = '<path d="M62 34 H138 L146 176 H112 L100 92 L88 176 H54 Z" fill="url(#' + gid + ')" stroke="' + stroke + '" stroke-width="1.2" stroke-linejoin="round"/>' +
-           '<rect x="62" y="34" width="76" height="10" fill="' + ink + '" opacity=".14"/>' +
-           '<path d="M100 46 V64 M96 46 L94 58 M104 46 L106 58" stroke="' + ink + '" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>' +
-           '<path d="M54 168 H88 M112 168 H146" stroke="' + ink + '" stroke-width="3" opacity=".22"/>';
-  } else if (p.art === "shorts") {
-    body = '<path d="M62 34 H138 L150 126 H108 L100 74 L92 126 H50 Z" fill="url(#' + gid + ')" stroke="' + stroke + '" stroke-width="1.2" stroke-linejoin="round"/>' +
-           '<rect x="62" y="34" width="76" height="10" fill="' + ink + '" opacity=".14"/>' +
-           '<path d="M100 46 V62" stroke="' + ink + '" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>' + print;
+    body = '<path d="' + d + '"' + st + '/>' +
+           '<path d="' + nk + '"' + detail + ' stroke-width="2.6"/>' +
+           '<path d="M' + (p.art === "oversized" ? "54" : "60") + ' 152 H' + (p.art === "oversized" ? "146" : "140") + '"' + detail + '/>' + print;
   } else if (p.art === "crop") {
-    body = '<path d="M72 38 H128 L162 58 L150 88 L136 78 V112 H64 V78 L50 88 L38 58 Z" fill="url(#' + gid + ')" stroke="' + stroke + '" stroke-width="1.2" stroke-linejoin="round"/>' +
-           '<path d="M84 38 Q100 50 116 38" fill="none" stroke="' + stroke + '" stroke-width="2.4" stroke-linecap="round"/>' + print;
-  } else if (p.art === "cap") {
-    body = '<path d="M42 106 Q42 48 100 48 Q158 48 158 106 Z" fill="url(#' + gid + ')" stroke="' + stroke + '" stroke-width="1.2"/>' +
-           '<path d="M42 106 H158 Q178 122 146 126 H54 Q22 122 42 106 Z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"/>' +
-           '<path d="M100 50 Q78 68 66 104 M100 50 Q122 68 134 104" fill="none" stroke="' + stroke + '" stroke-width="1.2"/>' +
-           '<circle cx="100" cy="46" r="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1"/>' + print;
+    body = '<path d="M72 38 H128 L162 58 L150 88 L136 78 V112 H64 V78 L50 88 L38 58 Z"' + st + '/>' +
+           '<path d="M84 38 Q100 50 116 38"' + detail + ' stroke-width="2.6"/>' + print;
   } else if (p.art === "singlet") {
-    body = '<path d="M78 34 L90 34 Q94 56 100 56 Q106 56 110 34 L122 34 L134 62 V164 H66 V62 Z" fill="url(#' + gid + ')" stroke="' + stroke + '" stroke-width="1.2" stroke-linejoin="round"/>' +
-           '<path d="M78 34 Q78 54 66 62 M122 34 Q122 54 134 62" fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round"/>' + print;
+    body = '<path d="M74 32 L88 32 Q94 56 100 56 Q106 56 112 32 L126 32 L138 62 V166 H62 V62 Z"' + st + '/>' +
+           '<path d="M74 32 Q74 54 62 62 M126 32 Q126 54 138 62"' + detail + ' stroke-width="2.2"/>' + print;
+  } else if (p.art === "hoodie") {
+    body = '<path d="M68 40 H132 L172 58 L158 132 L138 128 L142 86 V168 H58 V86 L62 128 L42 132 L28 58 Z"' + st + '/>' +
+           '<path d="M72 44 Q74 14 100 12 Q126 14 128 44 Q120 58 100 58 Q80 58 72 44 Z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6" stroke-linejoin="round"/>' +
+           '<path d="M82 42 Q100 32 118 42 Q110 54 100 54 Q90 54 82 42 Z" fill="rgba(0,0,0,.35)" stroke="' + stroke + '" stroke-width="1.2"/>' +
+           '<path d="M88 56 V86 M112 56 V86" stroke="' + ink + '" stroke-width="2" stroke-linecap="round" opacity=".8"/>' +
+           '<path d="M72 124 H128 V156 H72 Z" fill="rgba(0,0,0,.24)" stroke="' + stroke + '" stroke-width="1.4" stroke-linejoin="round"/>' +
+           '<rect x="58" y="156" width="84" height="12" fill="rgba(255,255,255,.09)" stroke="' + stroke + '" stroke-width="1.2"/>' +
+           '<path d="M41 118 L61 122 M159 118 L139 122"' + detail + '/>' + print;
+  } else if (p.art === "henley") {
+    body = '<path d="M72 36 H128 L166 56 L154 92 L140 82 V164 H60 V82 L46 92 L34 56 Z"' + st + '/>' +
+           '<path d="M80 36 Q100 56 120 36"' + detail + ' stroke-width="3.2"/>' +
+           '<rect x="93" y="40" width="14" height="34" rx="2" fill="rgba(0,0,0,.18)" stroke="' + stroke + '" stroke-width="1.2"/>' +
+           '<circle cx="100" cy="49" r="2" fill="' + ink + '" opacity=".75"/><circle cx="100" cy="58" r="2" fill="' + ink + '" opacity=".75"/><circle cx="100" cy="67" r="2" fill="' + ink + '" opacity=".75"/>' + print;
+  } else if (p.art === "jorts") {
+    body = '<path d="M62 34 H138 L156 132 H112 L100 78 L88 132 H44 Z"' + st + '/>' +
+           '<rect x="62" y="34" width="76" height="11" fill="rgba(255,255,255,.16)" stroke="' + stroke + '" stroke-width="1.2"/>' +
+           '<path d="M100 45 V62 M66 50 Q80 58 84 72 M134 50 Q120 58 116 72"' + detail + '/>' +
+           '<path d="M46 124 H88 M112 124 H154" stroke="#e0a94a" stroke-width="1.6" stroke-dasharray="3 2.5" opacity=".9"/>' +
+           '<path d="M100 45 L98 59 M102 45 L104 59" stroke="' + ink + '" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>';
+  } else if (p.art === "pants") {
+    body = '<path d="M64 32 H136 L142 178 H110 L100 86 L90 178 H58 Z"' + st + '/>' +
+           '<rect x="64" y="32" width="72" height="11" fill="rgba(255,255,255,.16)" stroke="' + stroke + '" stroke-width="1.2"/>' +
+           '<path d="M100 43 V70 M74 52 Q84 62 86 78 M126 52 Q116 62 114 78"' + detail + '/>' +
+           '<path d="M100 94 V170 M76 48 V170 M124 48 V170" stroke="rgba(255,255,255,.14)" stroke-width="3" stroke-linecap="round"/>';
+  } else if (p.art === "cap") {
+    body = '<path d="M42 106 Q42 48 100 48 Q158 48 158 106 Z"' + st + '/>' +
+           '<path d="M42 106 H158 Q178 122 146 126 H54 Q22 122 42 106 Z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5"/>' +
+           '<path d="M100 50 Q78 68 66 104 M100 50 Q122 68 134 104" fill="none" stroke="' + stroke + '" stroke-width="1.4"/>' +
+           '<circle cx="100" cy="46" r="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"/>' + print;
+  } else if (p.art === "jacket") {
+    body = '<path d="M70 38 H130 L166 56 L156 132 L136 128 L140 86 V166 H60 V86 L64 128 L44 132 L34 56 Z"' + st + '/>' +
+           '<path d="M76 38 L100 54 L124 38 L116 30 L100 42 L84 30 Z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+           '<path d="M100 54 V166" stroke="' + ink + '" stroke-width="2.2" opacity=".65"/>' +
+           '<rect x="97" y="66" width="6" height="11" rx="1.5" fill="' + ink + '" opacity=".8"/>' +
+           '<path d="M66 130 L78 130 M122 130 L134 130" stroke="' + ink + '" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>' + print;
   }
-  return '<svg viewBox="0 0 200 200" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(p.name) + '">' +
+  return '<svg viewBox="14 14 172 172" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(p.name) + '">' +
     '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0" stop-color="' + fill + '"/><stop offset="1" stop-color="#000" stop-opacity=".38"/>' +
+    '<stop offset="0" stop-color="' + fill + '"/><stop offset="1" stop-color="#000" stop-opacity=".4"/>' +
     '</linearGradient></defs>' + body + '</svg>';
 }
 
@@ -1124,7 +1154,7 @@ observeReveals();
     "@context": "https://schema.org",
     "@type": "ClothingStore",
     "name": CONFIG.brand,
-    "description": "Quality streetwear for him and her — tees, joggers, shorts, crop tops, caps and singlets.",
+    "description": "Quality streetwear for him and her — tees, crop tees, tank tops, hoodies, henley, jorts, pants, caps and jackets.",
     "telephone": "+" + CONFIG.whatsapp
   };
   const s = document.createElement("script");
