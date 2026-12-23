@@ -831,6 +831,23 @@ body footer{padding-bottom:120px}
 .pay-steps{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:13.5px;color:#d6d2c9}
 .pay-steps li{display:flex;gap:8px}
 .pay-steps b{color:#fff}
+/* v31: bottom nav active tab = WhatsApp green, otherwise transparent */
+body .bottombar a.bb-on,body .bottombar button.bb-on{color:#3fdc83}
+body .bottombar a.bb-on svg,body .bottombar button.bb-on svg{color:#3fdc83}
+/* v31: liquid glass — deeper see-through, brighter rim, wet specular sheen (iOS-style) */
+body{background:#070709}
+.site-blobs i{filter:blur(68px);opacity:.75}
+body header{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 62%),rgba(12,12,15,.26);-webkit-backdrop-filter:blur(42px) saturate(2.5);backdrop-filter:blur(42px) saturate(2.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 10px 30px rgba(0,0,0,.35)}
+body .bottombar{background:linear-gradient(0deg,rgba(255,255,255,.18),rgba(255,255,255,.03) 58%),rgba(12,12,15,.22);-webkit-backdrop-filter:blur(46px) saturate(2.5);backdrop-filter:blur(46px) saturate(2.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 -10px 30px rgba(0,0,0,.3)}
+body .card,body .cat-tile,body .chip,body .btn.ghost,body .hero-points span,body .sr-row,body .bag-item,body .size-opt,body .qty,body .page-empty,body .hs,body .how-strip .hs,body .about-card,body .rw-card,body .fit-box,body .cat-hero,body .glass,body .crumb,body .float{background-color:rgba(255,255,255,.06);background-image:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.02) 46%,rgba(255,255,255,.07) 100%);border-color:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(30px) saturate(2.3);backdrop-filter:blur(30px) saturate(2.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.12),0 14px 32px rgba(0,0,0,.32)}
+body .ic,body .search input,body .select select,body .search-page .search input{background-color:rgba(255,255,255,.07);background-image:linear-gradient(135deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.03) 50%,rgba(255,255,255,.08) 100%);border-color:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(32px) saturate(2.4);backdrop-filter:blur(32px) saturate(2.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.14),0 10px 26px rgba(0,0,0,.3)}
+body .sheet{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 50%),rgba(16,16,20,.34);border-color:rgba(255,255,255,.38);-webkit-backdrop-filter:blur(48px) saturate(2.5);backdrop-filter:blur(48px) saturate(2.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 -18px 50px rgba(0,0,0,.45)}
+body .btn.solid{background:linear-gradient(160deg,#ffffff,#e9e4d6 55%,#ffffff);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.08),0 12px 26px rgba(0,0,0,.35)}
+body .btn.wa{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.12),0 12px 26px rgba(0,0,0,.32)}
+/* liquid sheen that slowly drifts across big glass panels */
+@keyframes liquidDrift{0%{background-position:0% 0%,0% 0%}50%{background-position:100% 30%,0% 0%}100%{background-position:0% 0%,0% 0%}}
+body .card,body .cat-tile,body .glass{background-size:180% 180%,auto;animation:liquidDrift 14s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){body .card,body .cat-tile,body .glass{animation:none}}
 </style>
 </head>
 <body>
@@ -873,11 +890,6 @@ body footer{padding-bottom:120px}
   <section class="hero" style="padding-bottom:34px">
     <div class="hero-bg"></div>
     <div class="wrap">
-      <a class="hero-search glass" href="#/search" aria-label="Search OMEN">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <span class="hs-txt">Search tees, hoodies, jorts, caps…</span>
-        <em>Search</em>
-      </a>
       <span class="kicker">Streetwear · Him &amp; Her</span>
       <h1 class="omen-h1" aria-label="OMEN"><span class="l">O</span><span class="l">M</span><span class="l e">E</span><span class="l">N</span></h1>
       <div class="hero-copy">
@@ -1112,7 +1124,7 @@ body footer{padding-bottom:120px}
 </a>
 
 <nav class="bottombar" aria-label="Quick actions">
-  <a href="#/shop">
+  <a href="#/shop" id="bbShop">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 13h-13L4 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
     Shop
   </a>
@@ -1398,10 +1410,25 @@ function sortList(list, mode){
   else l.sort((a, b) => CONFIG.products.indexOf(a) - CONFIG.products.indexOf(b));
   return l;
 }
+/* hidden search words — type "cloth" → tees, "nicker" → jorts, "sweater" → hoodies, "trousers" → pants */
+const SEARCH_ALIASES = {
+  cloth: ["tees"], cloths: ["tees"], clothes: ["tees"],
+  nicker: ["jorts"], nickers: ["jorts"], knicker: ["jorts"], knickers: ["jorts"], short: ["jorts"], shorts: ["jorts"],
+  sweater: ["hoodies"], sweaters: ["hoodies"], jumper: ["hoodies"], jumpers: ["hoodies"], sweatshirt: ["hoodies"],
+  trouser: ["pants"], trousers: ["pants"], pant: ["pants"], pants: ["pants"], jeans: ["pants"]
+};
 function searchList(list, q){
   if (!q) return list;
-  const s = q.toLowerCase();
-  return list.filter(p => (p.name + " " + catLabel(p.cat) + " " + (p.desc || "")).toLowerCase().includes(s));
+  const s = q.toLowerCase().trim();
+  const aliasCats = [];
+  s.split(/\s+/).forEach(w => {
+    const a = SEARCH_ALIASES[w];
+    if (a) a.forEach(c => { if (aliasCats.indexOf(c) < 0) aliasCats.push(c); });
+  });
+  return list.filter(p =>
+    aliasCats.indexOf(p.cat) >= 0 ||
+    (p.name + " " + catLabel(p.cat) + " " + (p.desc || "")).toLowerCase().includes(s)
+  );
 }
 
 const CAT_BLURBS = {
@@ -1426,15 +1453,13 @@ const FIT_LABEL = {
 function renderChips(active, target){
   const el = $(target || "#chips");
   if (!el) return;
-  const all = CONFIG.products.length;
   let html = CATS.map(c => {
-    const n = c.id === "all" ? all : CONFIG.products.filter(p => p.cat === c.id).length;
     const href = c.id === "all" ? "#/shop" : "#/cat/" + c.id;
     const on = c.id === "all" ? (!active || active === "all") : active === c.id;
-    return '<a class="chip ' + (on ? "on" : "") + '" href="' + href + '" role="tab" aria-selected="' + on + '">' + esc(c.label) + '<span class="n">' + n + '</span></a>';
+    return '<a class="chip ' + (on ? "on" : "") + '" href="' + href + '" role="tab" aria-selected="' + on + '">' + esc(c.label) + '</a>';
   }).join("");
   if (saved.length) {
-    html += '<a class="chip saved ' + (active === "saved" ? "on" : "") + '" href="#/saved" role="tab" aria-selected="' + (active === "saved") + '">♥ Saved<span class="n">' + saved.length + '</span></a>';
+    html += '<a class="chip saved ' + (active === "saved" ? "on" : "") + '" href="#/saved" role="tab" aria-selected="' + (active === "saved") + '">♥ Saved</a>';
   }
   el.innerHTML = html;
 }
@@ -1916,7 +1941,7 @@ function renderCatTiles(){
     const p = items[0];
     return '<a class="cat-tile" href="#/cat/' + c.id + '">' +
       '<span class="mini shot ' + c.id + '">' + (p ? '<span class="art">' + garmentArt(p) + '</span>' : '') + '</span>' +
-      '<strong>' + esc(c.label) + '</strong><em>' + items.length + ' item' + (items.length === 1 ? "" : "s") + '</em>' +
+      '<strong>' + esc(c.label) + '</strong>' +
     '</a>';
   }).join("");
   el.innerHTML = '<div class="cat-track"><div class="cat-group">' + tiles + '</div><div class="cat-group" aria-hidden="true">' + tiles + '</div></div>';
@@ -2005,13 +2030,13 @@ function shopReset(){
 function renderShopPage(keepScroll){
   const list = sortList(searchList(CONFIG.products, shopQuery), shopSort);
   const catLinks = CATS.filter(c => c.id !== "all").map(c =>
-    '<a class="chip" href="#/cat/' + c.id + '">' + esc(c.label) + '<span class="n">' + CONFIG.products.filter(p => p.cat === c.id).length + '</span></a>'
+    '<a class="chip" href="#/cat/' + c.id + '">' + esc(c.label) + '</a>'
   ).join("");
   showPage(
     '<div class="wrap page-pad">' +
       '<nav class="crumb"><a href="#/">← Home</a><span>/</span><span>Shop</span></nav>' +
-      '<div class="page-head"><h1>SHOP</h1><p class="note">Everything in one place · pick a category or scroll all drops.</p></div>' +
-      '<div class="cat-block"><div class="cat-block-head"><span>Categories</span><span class="note">Tap one → opens its own page</span></div>' +
+      '<div class="page-head"><h1>SHOP</h1></div>' +
+      '<div class="cat-block"><div class="cat-block-head"><span>Categories</span></div>' +
         '<div class="chips" style="margin-bottom:0">' + catLinks + '</div></div>' +
       '<div class="tools">' +
         '<div class="search' + (shopQuery ? " has" : "") + '" id="shopBox">' +
@@ -2019,9 +2044,7 @@ function renderShopPage(keepScroll){
           '<input id="shopSearch" type="search" placeholder="Search tees, hoodies, jorts, caps..." aria-label="Search products" autocomplete="off" value="' + esc(shopQuery) + '" oninput="shopSearchInput(this.value)">' +
           '<button class="clr' + (shopQuery ? " show" : "") + '" id="shopClear" aria-label="Clear search" onclick="shopClearSearch()">✕</button>' +
         '</div>' +
-        '<div class="row"><span class="count" id="shopCount">' + list.length + ' of ' + CONFIG.products.length + ' items</span>' +
-          '<div class="select"><label class="sr" for="shopSort">Sort products</label><select id="shopSort" onchange="shopSortChange(this.value)">' + shopSortOptions(shopSort) + '</select></div>' +
-        '</div>' +
+        '<div class="row"><div class="select"><label class="sr" for="shopSort">Sort products</label><select id="shopSort" onchange="shopSortChange(this.value)">' + shopSortOptions(shopSort) + '</select></div></div>' +
       '</div>' +
       '<div class="grid" id="shopGrid">' + list.map(cardHTML).join("") + '</div>' +
       shopEmptyHTML() +
@@ -2049,7 +2072,7 @@ function renderCatPage(catId, keepScroll){
       '<nav class="crumb"><a href="#/shop">← Shop</a><span>/</span><span>' + esc(cat.label) + '</span></nav>' +
       '<div class="cat-hero">' +
         '<div class="cat-hero-info">' +
-          '<div class="meta">Category · ' + list.length + ' item' + (list.length === 1 ? "" : "s") + '</div>' +
+          '<div class="meta">Category</div>' +
           '<h1>' + esc(cat.label) + '</h1>' +
           '<p>' + esc(CAT_BLURBS[catId] || ("OMEN " + cat.label.toLowerCase() + " — quality pieces you can order straight on WhatsApp.")) + '</p>' +
           '<div class="back-row" style="margin-top:0"><a class="btn solid" href="#/item/' + (first ? first.id : "tee-classic") + '">View first item →</a><a class="btn ghost" href="#/shop">All shop</a></div>' +
@@ -2064,7 +2087,7 @@ function renderCatPage(catId, keepScroll){
         '<a class="btn wa" href="' + esc(waLink("Hi " + CONFIG.brand + " 👋 I need help choosing a size from " + cat.label + ".")) + '" target="_blank" rel="noopener">' + IC.wa + ' Ask about sizing</a>' +
       '</div>' +
       '<div class="cat-foot"><h3>More in the shop</h3><div class="chips">' +
-        others.map(c => '<a class="chip" href="#/cat/' + c.id + '">' + esc(c.label) + '<span class="n">' + CONFIG.products.filter(p => p.cat === c.id).length + '</span></a>').join("") +
+        others.map(c => '<a class="chip" href="#/cat/' + c.id + '">' + esc(c.label) + '</a>').join("") +
       '</div></div>' +
     '</div>',
     keepScroll
@@ -2174,8 +2197,19 @@ function renderRewardsPage(){
 }
 
 /* --- router --- */
+function syncBottomNav(r){
+  const map = { shop:"#bbShop", cat:"#bbShop", item:"#bbShop", search:"#bbShop", saved:"#bbSaved", bag:"#bbBag" };
+  const on = map[r.type] || "";
+  ["#bbShop","#bbSaved","#bbBag"].forEach(sel => {
+    const el = $(sel);
+    if (!el) return;
+    el.classList.toggle("bb-on", sel === on);
+    if (sel === on) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+  });
+}
 function renderRoute(){
   const r = parseRoute();
+  syncBottomNav(r);
   if (r.type === "item") { renderItemPage(r.id); return; }
   if (r.type === "cat") { renderCatPage(r.id); return; }
   if (r.type === "shop") { renderShopPage(); return; }
