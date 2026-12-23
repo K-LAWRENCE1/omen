@@ -768,8 +768,13 @@ body .btn.solid{background:linear-gradient(135deg,#fff,#f4f1ea)}
 .logo .logo-word{font-family:var(--display);font-weight:900;font-size:21px;letter-spacing:.06em;line-height:1}
 
 /* real logo replaces the big OMEN heading — slow rolling spin */
-.hero h1.omen-h1:has(.hero-logo){display:block;line-height:0;padding-bottom:0;perspective:900px}
-.hero-logo{width:clamp(170px,50vw,290px);height:auto;display:block;border-radius:50%;margin:4px 0 18px;transform-style:preserve-3d;backface-visibility:visible;animation:logoFlip 4.7s ease-in-out infinite;filter:drop-shadow(0 18px 34px rgba(0,0,0,.5)) brightness(1.12)}
+.hero h1.omen-h1:has(.hero-logo){display:block;line-height:0;padding-bottom:0}
+.hero-badge{position:relative;display:inline-grid;place-items:center;width:clamp(190px,56vw,310px);aspect-ratio:1;margin:6px 0 22px}
+.hero-logo{width:calc(100% - 22px);height:auto;display:block;border-radius:50%;animation:heroFloat 5.6s ease-in-out infinite;filter:drop-shadow(0 18px 34px rgba(0,0,0,.55)) brightness(1.08)}
+.hero-badge::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.18) 200deg,rgba(255,255,255,.85) 340deg,rgba(255,255,255,.85) 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));animation:ringSweep 5.6s linear infinite;filter:drop-shadow(0 0 6px rgba(255,255,255,.45));pointer-events:none}
+.hero-badge::after{content:"";position:absolute;inset:14px;border-radius:50%;border:1px solid rgba(255,255,255,.10);pointer-events:none}
+@keyframes ringSweep{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes heroFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.015)}}
 @keyframes logoFlip{
   0%,16%{transform:rotateY(0deg) scale(1);filter:drop-shadow(0 18px 34px rgba(0,0,0,.5)) brightness(1.12)}
   34%{transform:rotateY(90deg) scale(.94);filter:drop-shadow(0 10px 20px rgba(0,0,0,.45)) brightness(1.5) contrast(1.1)}
@@ -777,7 +782,7 @@ body .btn.solid{background:linear-gradient(135deg,#fff,#f4f1ea)}
   68%{transform:rotateY(270deg) scale(.94);filter:drop-shadow(0 10px 20px rgba(0,0,0,.45)) brightness(1.5) contrast(1.1)}
   84%,100%{transform:rotateY(360deg) scale(1);filter:drop-shadow(0 18px 34px rgba(0,0,0,.5)) brightness(1.12)}
 }
-@media(prefers-reduced-motion:reduce){.hero-logo{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-logo,.hero-badge::before{animation:none}}
 
 /* v21: logo-style fonts — chrome display + pixel labels, more black & white */
 .kicker,.badge,.stage .sticker,.spot-tag,.cat-hero-info .meta,.how-strip .hs b,.rw-badge,.sr-go,.announce .track,.step .n,.omen-h1 .l{font-family:var(--label)}
@@ -2161,7 +2166,7 @@ if (CONFIG.logo) {
   const lg = document.querySelector(".logo");
   if (lg) lg.innerHTML = '<img class="logo-img" src="' + esc(CONFIG.logo) + '" alt="' + esc(CONFIG.brand) + ' logo">';
   const heroH = document.querySelector(".hero h1.omen-h1");
-  if (heroH) heroH.innerHTML = '<img class="hero-logo" src="' + HERO_LOGO + '" alt="' + esc(CONFIG.brand) + ' logo">';
+  if (heroH) heroH.innerHTML = '<span class="hero-badge"><img class="hero-logo" src="' + HERO_LOGO + '" alt="' + esc(CONFIG.brand) + ' logo"></span>';
 }
 
 syncCounts();
