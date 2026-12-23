@@ -735,6 +735,12 @@ body .hero-search em{background:linear-gradient(160deg,rgba(255,255,255,.3),rgba
 .kicker{color:var(--pink)}
 .hero h1 .l.e,.omen-h1 .l.e{color:var(--pink)}
 .foot .big span{color:var(--pink)}
+.foot .big.has-logo{display:inline-block;position:relative;line-height:0;overflow:hidden;border-radius:50%;font-size:0}
+.foot .big.has-logo img{width:clamp(132px,34vw,232px);height:auto;display:block;border-radius:50%;animation:footGlow 4.4s ease-in-out infinite}
+.foot .big.has-logo::after{content:"";position:absolute;top:-20%;left:-70%;width:42%;height:140%;background:linear-gradient(105deg,rgba(255,255,255,0),rgba(255,255,255,.9),rgba(255,255,255,0));transform:skewX(-18deg);animation:footGlint 4.4s ease-in-out infinite;mix-blend-mode:screen;pointer-events:none}
+@keyframes footGlint{0%,52%{left:-70%}88%,100%{left:140%}}
+@keyframes footGlow{0%,100%{filter:drop-shadow(0 10px 24px rgba(0,0,0,.55)) brightness(1.04)}50%{filter:drop-shadow(0 0 28px rgba(255,255,255,.32)) brightness(1.22)}}
+@media(prefers-reduced-motion:reduce){.foot .big.has-logo img,.foot .big.has-logo::after{animation:none}}
 .badge{background:linear-gradient(135deg,var(--pink),var(--red));color:#fff;border:0}
 .stage .sticker.s2{background:linear-gradient(135deg,var(--pink),var(--red));color:#fff;border:0}
 .tile.t3{background:linear-gradient(160deg,var(--pink),var(--red) 60%,#8f1a13 95%);color:#fff}
@@ -2167,6 +2173,8 @@ if (CONFIG.logo) {
   if (lg) lg.innerHTML = '<img class="logo-img" src="' + esc(CONFIG.logo) + '" alt="' + esc(CONFIG.brand) + ' logo">';
   const heroH = document.querySelector(".hero h1.omen-h1");
   if (heroH) heroH.innerHTML = '<span class="hero-badge"><img class="hero-logo" src="' + HERO_LOGO + '" alt="' + esc(CONFIG.brand) + ' logo"></span>';
+  const footBig = document.querySelector('.foot .big');
+  if (footBig) { footBig.classList.add('has-logo'); footBig.innerHTML = '<img src="' + HERO_LOGO + '" alt="OMEN - Defy the Odds logo">'; }
 }
 
 syncCounts();
