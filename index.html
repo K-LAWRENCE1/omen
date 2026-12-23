@@ -822,6 +822,15 @@ body .hero-search em{background:linear-gradient(160deg,rgba(255,255,255,.34),rgb
 .social-line svg{width:19px;height:19px;flex:0 0 auto}
 body footer{padding-bottom:120px}
 .logo-img{background:transparent}
+/* v29: pay-by-transfer sheet */
+.pay-card{border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:16px;background:rgba(255,255,255,.05);display:grid;gap:10px}
+.pay-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.pay-row span{color:var(--muted);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-family:var(--label)}
+.pay-row b{font-weight:800;text-align:right;word-break:break-word}
+.pay-num{font-family:var(--display);font-size:23px;letter-spacing:.06em;color:#fff}
+.pay-steps{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:13.5px;color:#d6d2c9}
+.pay-steps li{display:flex;gap:8px}
+.pay-steps b{color:#fff}
 </style>
 </head>
 <body>
@@ -1018,7 +1027,7 @@ body footer{padding-bottom:120px}
         </details>
         <details>
           <summary>How do I pay?</summary>
-          <div class="a">Price and payment are confirmed with you on WhatsApp before anything is delivered. Nothing is charged on this site.</div>
+          <div class="a">Open your bag and tap <b>Pay by bank transfer</b> — the account details only appear when you press Pay. Transfer the total, screenshot it, then send your order and proof on WhatsApp. Your order is confirmed once the payment is received.</div>
         </details>
         <details>
           <summary>How does delivery work?</summary>
@@ -1139,6 +1148,13 @@ const CONFIG = {
   instagram: "0men_forever",           // brother's IG handle
   tiktok: "omen4ever1",                // brother's TikTok handle
   currency: "₦",
+  site: "https://k-lawrence1.github.io/omen/",  // public site URL (used in WhatsApp order messages)
+  bank: {
+    bank: "Moniepoint MFB",
+    number: "9023723887",
+    name: "EMMANUEL NWACHINEMERE AGHACHUKWU"
+  },
+
 
   /* Rewards program (the Rewards page) — edit the wording/amounts to match
      what your brother actually offers. Set on:false to hide the page. */
@@ -1467,7 +1483,7 @@ function closeSheet(){
 
 function orderMessage(lines){
   let msg = "Hi " + CONFIG.brand + " 👋 I want to order:\n";
-  msg += lines.map(l => "• " + l.qty + "× " + l.name + " — Size " + l.size).join("\n");
+  msg += lines.map(l => "• " + l.qty + "× " + l.name + " — Size " + l.size + (l.id ? "\n  " + CONFIG.site + "#/item/" + l.id : "")).join("\n");
   let allPriced = true, sum = 0;
   lines.forEach(l => { const p = byId(l.id); if (p && isPriced(p)) sum += p.price * l.qty; else allPriced = false; });
   msg += allPriced ? "\nSubtotal: " + money(sum) : "\nPrice: please confirm on WhatsApp";
@@ -1483,6 +1499,40 @@ function sheetHead(title, sub){
 function renderSheet(){
   const view = sheet.dataset.view;
   if (view === "product") renderProductSheet();
+  if (view === "pay") renderPaySheet();
+}
+
+function payOrderLines(){
+  return bag.map(l => ({ id: l.id, size: l.size, qty: l.qty, name: byId(l.id) ? byId(l.id).name : l.id }));
+}
+
+function renderPaySheet(){
+  const b = CONFIG.bank || {};
+  const t = bagTotals();
+  const items = payOrderLines();
+  const amt = t.allPriced ? money(t.sum) : "Confirmed before you pay";
+  const list = items.map(i => '<li>• ' + esc(i.qty + "× " + i.name) + ' — Size ' + esc(i.size) + '</li>').join("");
+  sheet.className = "sheet modal";
+  sheet.innerHTML =
+    sheetHead("PAY BY TRANSFER", "Bank transfer · then send your proof") +
+    '<div class="sheet-body">' +
+      '<ul class="pay-steps">' + list + '</ul>' +
+      '<div class="pay-card" style="margin-top:14px">' +
+        '<div class="pay-row"><span>Bank</span><b>' + esc(b.bank || "") + '</b></div>' +
+        '<div class="pay-row"><span>Account number</span><b class="pay-num">' + esc(b.number || "") + '</b></div>' +
+        '<div class="pay-row"><span>Account name</span><b>' + esc(b.name || "") + '</b></div>' +
+        '<div class="pay-row"><span>Amount</span><b>' + esc(amt) + '</b></div>' +
+        '<button class="btn ghost" data-copyacct type="button">Copy account number</button>' +
+      '</div>' +
+      '<ol class="pay-steps" style="margin-top:16px">' +
+        '<li><b>1.</b> Transfer the amount to the account above.</li>' +
+        '<li><b>2.</b> Take a screenshot of your payment.</li>' +
+        '<li><b>3.</b> Tap the button below — WhatsApp opens with your order; attach the screenshot and send.</li>' +
+      '</ol>' +
+      '<button class="btn solid block" data-paid type="button" style="margin-top:16px">I have paid — send my order</button>' +
+      '<p class="bag-note">Your order is confirmed once the transfer is received. We reply on WhatsApp with your receipt.</p>' +
+      '<button class="btn ghost block" data-close type="button">← Back to bag</button>' +
+    '</div>';
 }
 
 /* --- search page (#/search) --- */
@@ -1561,7 +1611,7 @@ function renderProductSheet(){
             '<button class="btn ghost" data-fav-now>' + (isFav ? "♥ Saved" : "♡ Save") + '</button>' +
           '</div>' +
         '</div>' +
-        '<div class="pm-note">' + IC.check + '<span>Price' + (isPriced(p) ? ", payment" : "") + ' and delivery are confirmed with you on WhatsApp. No payment on this site.</span></div>' +
+        '<div class="pm-note">' + IC.check + '<span>Price' + (isPriced(p) ? "" : "") + ' and delivery are confirmed with you on WhatsApp. Payment is by bank transfer — details show when you tap Pay in your bag.</span></div>' +
         '<button class="x" data-close aria-label="Close" style="position:absolute;top:14px;right:14px;background:rgba(11,11,12,.55);backdrop-filter:blur(6px);z-index:4">✕</button>' +
       '</div>' +
     '</div>';
@@ -1587,8 +1637,9 @@ function bagBodyHTML(){
   }).join("");
   return items +
     (t.allPriced ? '<div class="bag-sum"><span>Subtotal</span><span class="v">' + esc(money(t.sum)) + '</span></div>' : '') +
-    '<p class="bag-note">' + (t.allPriced ? '' : 'Price is confirmed with you on WhatsApp. ') + 'Delivery is arranged with you on WhatsApp. No payment happens on this site.</p>' +
-    '<a class="btn wa block" id="checkoutWa" href="' + esc(waLink(orderMessage(bag.map(l => ({ id:l.id, size:l.size, qty:l.qty, name: byId(l.id) ? byId(l.id).name : l.id }))))) + '" target="_blank" rel="noopener">' + IC.wa + ' Complete order on WhatsApp</a>';
+    '<p class="bag-note">' + (t.allPriced ? '' : 'Price is confirmed with you on WhatsApp. ') + 'Tap <b>Pay</b> to see the bank account, transfer, then send your proof on WhatsApp.</p>' +
+    '<button class="btn solid block" data-pay type="button" style="margin-bottom:10px">Pay by bank transfer</button>' +
+    '<a class="btn wa block" id="checkoutWa" href="' + esc(waLink(orderMessage(bag.map(l => ({ id:l.id, size:l.size, qty:l.qty, name: byId(l.id) ? byId(l.id).name : l.id }))))) + '" target="_blank" rel="noopener">' + IC.wa + ' Order on WhatsApp instead</a>';
 }
 
 function renderBagPage(keepScroll){
@@ -1724,6 +1775,27 @@ document.addEventListener("click", e => {
     const cid = gc.dataset.gocat;
     closeSheet();
     if (location.hash === "#/cat/" + cid) renderCatPage(cid); else location.hash = "#/cat/" + cid;
+    return;
+  }
+
+  // pay sheet
+  const payBtn = t.closest("[data-pay]");
+  if (payBtn) { e.preventDefault(); openSheet("pay"); return; }
+  const copyAcct = t.closest("[data-copyacct]");
+  if (copyAcct) {
+    e.preventDefault();
+    const num = (CONFIG.bank && CONFIG.bank.number) || "";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(() => toast("Account number copied ✓")).catch(() => toast("Long-press the number to copy it"));
+    } else toast("Long-press the number to copy it");
+    return;
+  }
+  const paidBtn = t.closest("[data-paid]");
+  if (paidBtn) {
+    e.preventDefault();
+    if (!bag.length) { closeSheet(); return; }
+    const msg = orderMessage(payOrderLines()) + "\n\nI have paid ✅ Payment proof attached below.";
+    window.open(waLink(msg), "_blank");
     return;
   }
 
@@ -2044,7 +2116,7 @@ function renderItemPage(id, keepScroll){
               '<button class="btn ghost" data-pshare>Share</button>' +
             '</div>' +
           '</div>' +
-          '<div class="pm-note">' + IC.check + '<span>Price, payment and delivery are confirmed with you on WhatsApp. No payment on this site.</span></div>' +
+          '<div class="pm-note">' + IC.check + '<span>Price and delivery are confirmed with you on WhatsApp. Payment is by bank transfer — details show when you tap Pay in your bag.</span></div>' +
         '</div>' +
       '</div>' +
       '<div class="how-strip">' +
