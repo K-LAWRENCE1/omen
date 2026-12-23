@@ -9,7 +9,7 @@
 <meta property="og:title" content="OMEN — Quality Streetwear for Him &amp; Her">
 <meta property="og:description" content="Tees, crop tees, tank tops, hoodies, henley, jorts, pants, caps and jackets. Order straight on WhatsApp.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2L38 20L20 38L2 20Z' fill='%23e63329'/%3E%3Cpath d='M20 10L30 20L20 30L10 20Z' fill='%230b0b0c'/%3E%3Ccircle cx='20' cy='20' r='3.4' fill='%23f4f1ea'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="logo.png">
 <style>
 /* ============================================================
    OMEN — single-file storefront (v2)
@@ -700,6 +700,64 @@ body footer{background:rgba(255,255,255,.008)}
 body .hero-search em{background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 60%),rgba(244,241,234,.04)}
 body .note,body .sub,body .hero-search .hs-txt,body .bottombar a,body .bottombar button,body .chip,body .card .meta,body .sr-txt em,body .page-head .note,body .hero-points span,body .crumb{text-shadow:0 1px 2px rgba(0,0,0,.55)}
 body .search input::placeholder,body .search-page .search input::placeholder{text-shadow:0 1px 2px rgba(0,0,0,.45)}
+
+
+/* v17: black & white dominant, red kept as a small accent only */
+.hero h1 .l.e,.omen-h1 .l.e{color:var(--bone)}
+.kicker{color:#e6e1d6}
+.kicker:before{background:var(--red)}
+.announce{background:#101012;color:var(--bone);border-bottom:1px solid rgba(255,255,255,.12)}
+.badge{background:#101012;color:#fff;border:1px solid rgba(255,255,255,.28)}
+.stage .sticker.s2{background:#101012;color:var(--bone);border:1px solid rgba(255,255,255,.22)}
+.tile.t3{background:linear-gradient(160deg,#2a2a30,#101012 85%);color:var(--bone)}
+.foot .big span{color:var(--red)}
+.site-blobs i:nth-child(1){background:#3a3a42}
+.site-blobs i:nth-child(2){background:#565660}
+.site-blobs i:nth-child(3){background:#8a8780}
+.site-blobs i:nth-child(4){background:#6b1c17}
+.site-blobs i{opacity:.5}
+.site-blobs i:nth-child(3){opacity:.3}
+
+body .hero-search em{background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.06) 60%),rgba(244,241,234,.06);border-color:rgba(255,255,255,.45);color:#fff}
+.site-blobs i:nth-child(4){background:#4a4a52}
+
+/* v18: all 4 brand colours — black + white dominant, red + pink accents */
+:root{--pink:#ff4d8d}
+.site-blobs i:nth-child(1){background:#d62a1e}
+.site-blobs i:nth-child(2){background:#ff4d8d}
+.site-blobs i:nth-child(3){background:#ff9ec2}
+.site-blobs i:nth-child(4){background:#8f1a13}
+.announce{background:linear-gradient(90deg,var(--red),var(--pink))}
+.kicker{color:var(--pink)}
+.hero h1 .l.e,.omen-h1 .l.e{color:var(--pink)}
+.foot .big span{color:var(--pink)}
+.badge{background:linear-gradient(135deg,var(--pink),var(--red));color:#fff;border:0}
+.stage .sticker.s2{background:linear-gradient(135deg,var(--pink),var(--red));color:#fff;border:0}
+.tile.t3{background:linear-gradient(160deg,var(--pink),var(--red) 60%,#8f1a13 95%);color:#fff}
+
+/* v18: all 4 brand colours — black + white base, red & pink accents */
+:root{--pink:#ff4d8d}
+.kicker{color:var(--pink)}
+.kicker:before{background:var(--pink)}
+.hero h1 .l.e,.omen-h1 .l.e{color:var(--pink)}
+.stage .sticker.s2{background:linear-gradient(135deg,var(--pink),var(--red));color:#fff;border-color:transparent}
+.tile.t3{background:linear-gradient(160deg,var(--pink),var(--red) 60%,#8f1a13 95%);color:#fff}
+.site-blobs i:nth-child(2){background:#ff4d8d}
+.site-blobs i:nth-child(3){background:#ff9ec2}
+.site-blobs i:nth-child(1){background:#d62a1e}
+.site-blobs i:nth-child(4){background:#8f1a13}
+.site-blobs i{opacity:.45}
+.site-blobs i:nth-child(3){opacity:.36}
+body .chip.on{background:var(--bone);color:var(--ink)}
+body .btn.solid{background:linear-gradient(135deg,#fff,#f4f1ea)}
+.logo-img{height:42px;width:auto;display:block;border-radius:50%;filter:brightness(1.18) contrast(1.08)}
+.logo .logo-word{font-family:var(--display);font-weight:900;font-size:21px;letter-spacing:.06em;line-height:1}
+
+/* real logo replaces the big OMEN heading — slow rolling spin */
+.hero h1.omen-h1:has(.hero-logo){display:block;line-height:0;padding-bottom:0}
+.hero-logo{width:clamp(170px,50vw,290px);height:auto;display:block;border-radius:50%;margin:4px 0 18px;animation:logoRoll 22s linear infinite;filter:drop-shadow(0 18px 34px rgba(0,0,0,.5)) brightness(1.12)}
+@keyframes logoRoll{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.hero-logo{animation:none}}
 </style>
 </head>
 <body>
@@ -1007,7 +1065,7 @@ body .search input::placeholder,body .search-page .search input::placeholder{tex
    ============================================================ */
 const CONFIG = {
   brand: "OMEN",
-  logo: "",                            // paste the real logo URL/filename here (e.g. "logo.png") — replaces the built-in mark
+  logo: "logo.png",                   // real OMEN logo — replaces the built-in mark
   whatsapp: "2349023723887",           // international format, no + or spaces
   whatsappDisplay: "0902 372 3887",
   currency: "₦",
@@ -2043,7 +2101,9 @@ if (catTilesEl) catTilesEl.addEventListener("pointerdown", () => {
 
 if (CONFIG.logo) {
   const lg = document.querySelector(".logo");
-  if (lg) lg.innerHTML = '<img class="logo-img" src="' + esc(CONFIG.logo) + '" alt="' + esc(CONFIG.brand) + ' logo">';
+  if (lg) lg.innerHTML = '<img class="logo-img" src="' + esc(CONFIG.logo) + '" alt="' + esc(CONFIG.brand) + ' logo"><span class="logo-word">' + esc(CONFIG.brand) + '</span>';
+  const heroH = document.querySelector(".hero h1.omen-h1");
+  if (heroH) heroH.innerHTML = '<img class="hero-logo" src="' + esc(CONFIG.logo) + '" alt="' + esc(CONFIG.brand) + ' logo">';
 }
 
 syncCounts();
