@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>OMEN — Quality Streetwear for Him &amp; Her</title>
 <meta name="description" content="OMEN clothing: tees, crop tees, tank tops, hoodies, henley, jorts, pants, caps and jackets. Pick your size, order straight on WhatsApp.">
 <meta name="theme-color" content="#0b0b0c">
@@ -12,6 +12,8 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="OMEN">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -848,6 +850,84 @@ body .btn.wa{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0
 @keyframes liquidDrift{0%{background-position:0% 0%,0% 0%}50%{background-position:100% 30%,0% 0%}100%{background-position:0% 0%,0% 0%}}
 body .card,body .cat-tile,body .glass{background-size:180% 180%,auto;animation:liquidDrift 14s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){body .card,body .cat-tile,body .glass{animation:none}}
+
+/* ============================================================
+   v32 — APP FEEL + install + next drop + fit builder + swipe
+   ============================================================ */
+html{background:#070709;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+body{overscroll-behavior-y:contain;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+a,button{-webkit-user-select:none;user-select:none}
+/* stop iOS zooming in when a search box is focused */
+input[type="search"],input[type="text"],input[type="email"],input[type="tel"],input[type="number"],select,textarea{font-size:16px!important}
+a,button,.btn,.card,.chip,.ic{touch-action:manipulation}
+/* app-like page transition */
+@keyframes pageIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
+.page-anim{animation:pageIn .28s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.page-anim{animation:none}}
+.btn:active,.ic:active,.chip:active,.card:active,.ql:active,.fit-item:active{transform:scale(.97)}
+header{padding-top:env(safe-area-inset-top)}
+
+/* header install button */
+.ic.install{display:none;background:linear-gradient(160deg,#3fdc83,#178a4a);color:#04160b;border:1px solid rgba(255,255,255,.32);box-shadow:0 6px 16px rgba(23,138,74,.35)}
+.ic.install.show{display:inline-flex}
+.ic.install svg{width:19px;height:19px}
+
+/* next drop countdown */
+.drop{padding:8px 0 4px}
+.drop-card{position:relative;border-radius:26px;padding:22px 18px;text-align:center;overflow:hidden}
+.drop-title{font-family:var(--display);font-weight:900;font-size:clamp(24px,7.5vw,42px);line-height:.95;letter-spacing:.01em;margin:6px 0 8px}
+.drop-note{color:var(--muted);font-size:13px;max-width:36ch;margin:0 auto 14px}
+.drop-cd{display:flex;justify-content:center;gap:8px;margin:0 0 16px}
+.cd-unit{min-width:64px;padding:10px 6px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;gap:2px}
+.cd-unit b{font-family:var(--display);font-size:clamp(19px,6vw,27px);line-height:1}
+.cd-unit span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.drop-card.go-live .drop-cd{display:none}
+
+/* quick tool links */
+.quick{padding:14px 0 6px}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:360px){.quick-grid{grid-template-columns:1fr}}
+.ql{border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:5px;min-height:96px}
+.ql b{font-family:var(--display);font-size:13.5px;letter-spacing:.03em;line-height:1.05}
+.ql span{font-size:11.5px;color:var(--muted);line-height:1.35}
+
+/* fit builder */
+.fit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.fit-item{position:relative;text-align:left;border-radius:18px;border:1.5px solid rgba(244,241,234,.14);background:var(--ink-2);padding:8px;display:flex;flex-direction:column;gap:6px;color:var(--bone)}
+.fit-item .shot{aspect-ratio:1/1;border-radius:12px;overflow:hidden}
+.fit-item strong{font-size:12.5px;font-weight:800;line-height:1.2;padding:0 2px}
+.fit-item em{font-style:normal;font-size:11.5px;color:var(--muted);padding:0 2px}
+.fit-item.on{border-color:var(--red);box-shadow:0 0 0 2px rgba(230,51,41,.35),0 12px 26px rgba(0,0,0,.4)}
+.fit-item.on::after{content:"✓";position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:3}
+.fit-bar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:65;padding:10px 16px;background:rgba(12,12,15,.78);-webkit-backdrop-filter:blur(30px) saturate(2);backdrop-filter:blur(30px) saturate(2);border-top:1px solid rgba(255,255,255,.16);display:flex;align-items:center;gap:8px}
+@media(min-width:760px){.fit-bar{bottom:0}}
+.fit-bar .fit-sum{flex:1;min-width:0;font-size:11.5px;line-height:1.3;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fit-bar .fit-sum b{display:block;color:var(--bone);font-size:13px;white-space:nowrap}
+.fit-bar .btn{padding:12px 14px;font-size:13px;white-space:nowrap}
+
+/* swipe deck */
+.swipe-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:20px}
+.swipe-stage{position:relative;width:min(360px,100%);height:min(60vh,500px)}
+.swipe-card{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:var(--ink-2);border:1.5px solid rgba(244,241,234,.14);box-shadow:0 24px 50px rgba(0,0,0,.5);display:flex;flex-direction:column;will-change:transform;touch-action:none}
+.swipe-card.back{transform:translateY(14px) scale(.94);opacity:.55;pointer-events:none}
+.swipe-card .shot{flex:1;min-height:0;aspect-ratio:auto}
+.swipe-card .sc-info{padding:14px;display:flex;flex-direction:column;gap:4px;background:rgba(11,11,12,.92)}
+.swipe-card .sc-info strong{font-size:17px;font-weight:800}
+.swipe-card .sc-info em{font-style:normal;font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.swipe-card .sc-info .price{font-family:var(--display);font-size:16px;margin-top:2px}
+.swipe-card .sc-tag{position:absolute;top:16px;z-index:3;padding:7px 12px;border-radius:999px;font-family:var(--display);font-size:13px;opacity:0;transition:opacity .12s;pointer-events:none}
+.swipe-card .sc-tag.save{left:14px;background:var(--green);color:#fff;transform:rotate(-8deg)}
+.swipe-card .sc-tag.skip{right:14px;background:var(--red);color:#fff;transform:rotate(8deg)}
+.swipe-actions{display:flex;gap:22px;align-items:center}
+.swipe-actions button{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:22px;display:flex;align-items:center;justify-content:center;color:var(--bone);transition:transform .15s}
+.swipe-actions button.nope{color:#ff6a60}
+.swipe-actions button.yes{color:#3fdc83}
+.swipe-actions button:active{transform:scale(.92)}
+.swipe-hint{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.swipe-done{text-align:center;padding:26px 12px}
+.swipe-done strong{display:block;font-family:var(--display);font-size:22px;margin-bottom:8px}
+.swipe-done p{color:var(--muted);font-size:13px;margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -869,6 +949,9 @@ body .card,body .cat-tile,body .glass{background-size:180% 180%,auto;animation:l
       <a href="#/about">About</a>
     </nav>
     <div class="icons">
+      <button class="ic install" id="btnInstall" type="button" aria-label="Install the OMEN app">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v10.6"/><path d="M7.6 10.1L12 14.5l4.4-4.4"/><path d="M4.5 17.6c0 1.6 1.3 2.9 2.9 2.9h9.2c1.6 0 2.9-1.3 2.9-2.9"/></svg>
+      </button>
       <button class="ic" id="btnSearch" aria-label="Search products">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </button>
@@ -930,6 +1013,34 @@ body .card,body .cat-tile,body .glass{background-size:180% 180%,auto;animation:l
         <div class="spot-dots" id="spotDots"></div>
       </div>
       <div class="spot-track" id="spotTrack"></div>
+    </div>
+  </section>
+
+  <!-- NEXT DROP COUNTDOWN -->
+  <section class="drop" id="dropSec" aria-label="Next drop">
+    <div class="wrap">
+      <div class="drop-card glass">
+        <span class="kicker">Next drop</span>
+        <h2 class="drop-title" id="dropTitle">NEW YEAR DROP</h2>
+        <p class="drop-note" id="dropNote"></p>
+        <div class="drop-cd" id="dropCd">
+          <div class="cd-unit"><b id="cdD">00</b><span>days</span></div>
+          <div class="cd-unit"><b id="cdH">00</b><span>hrs</span></div>
+          <div class="cd-unit"><b id="cdM">00</b><span>min</span></div>
+          <div class="cd-unit"><b id="cdS">00</b><span>sec</span></div>
+        </div>
+        <a class="btn wa" id="dropNotify" href="#">Notify me on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK TOOLS -->
+  <section class="quick" aria-label="Quick tools">
+    <div class="wrap">
+      <div class="quick-grid">
+        <a class="ql glass" href="#/fit"><b>STYLE A FIT</b><span>Pick pieces, build a full fit, send it in one message →</span></a>
+        <a class="ql glass" href="#/swipe"><b>SWIPE THE DROPS</b><span>Left to skip · right to save · tap to open →</span></a>
+      </div>
     </div>
   </section>
 
@@ -1095,6 +1206,8 @@ body .card,body .cat-tile,body .glass{background-size:180% 180%,auto;animation:l
       <h4>Help</h4>
       <ul>
         <li><a href="#/size">Size guide</a></li>
+        <li><a href="#/fit">Style a fit</a></li>
+        <li><a href="#/swipe">Swipe the drops</a></li>
         <li><a href="#/rewards">Rewards</a></li>
         <li><a href="#/bag">Your bag</a></li>
         <li><a href="#/saved">Saved</a></li>
@@ -1213,7 +1326,16 @@ const CONFIG = {
   ],
 
   tickerWords: ["OMEN", "HIM & HER", "QUALITY FITS", "NO CAP", "ORDER ON WHATSAPP", "NEW DROPS"],
-  tickerText: "HIM & HER  ◆  ORDER ON WHATSAPP  ◆  SIZE HELP ON WHATSAPP  ◆  NEW DROPS  ◆  QUALITY FITS  ◆  "
+  tickerText: "HIM & HER  ◆  ORDER ON WHATSAPP  ◆  SIZE HELP ON WHATSAPP  ◆  NEW DROPS  ◆  QUALITY FITS  ◆  ",
+
+  /* Next-drop countdown on the home page — edit the date/title freely.
+     at: ISO date with your Lagos offset (+01:00). Set on:false to hide the block. */
+  drop: {
+    on: true,
+    title: "NEW YEAR DROP",
+    note: "Fresh pieces land 1 January, 8pm. Tap notify and we'll message you the moment it's live.",
+    at: "2027-01-01T20:00:00+01:00"
+  }
 };
 
 /* ============================================================
@@ -1329,6 +1451,9 @@ let shopQuery = "";
 let shopSort = "featured";
 let quick = null;                          // legacy product modal (unused)
 let fitState = { h:1, f:1 };              // fit finder: height index / fit index
+let fitSel = load("omen_fit_v1", []);     // fit builder: picked product ids
+let swipeIds = [], swipeIdx = 0;          // swipe deck: order + position
+let dropTimer = null;                     // next-drop countdown interval
 
 /* ---------- icons ---------- */
 const IC = {
@@ -1525,6 +1650,7 @@ function renderSheet(){
   const view = sheet.dataset.view;
   if (view === "product") renderProductSheet();
   if (view === "pay") renderPaySheet();
+  if (view === "install") renderInstallSheet();
 }
 
 function payOrderLines(){
@@ -1879,6 +2005,8 @@ function parseRoute(){
   if (hs.indexOf("#/saved") === 0) return { type:"saved" };
   if (hs.indexOf("#/bag") === 0) return { type:"bag" };
   if (hs.indexOf("#/search") === 0) return { type:"search" };
+  if (hs.indexOf("#/fit") === 0) return { type:"fit" };
+  if (hs.indexOf("#/swipe") === 0) return { type:"swipe" };
   if (hs.indexOf("#/size") === 0) return { type:"size" };
   if (hs.indexOf("#/rewards") === 0) return { type:"rewards" };
   if (hs === "#/vibe" || hs === "#/how" || hs === "#/faq" || hs === "#/about") return { type:"section", id: hs.slice(2) };
@@ -1889,6 +2017,9 @@ function showPage(html, keepScroll){
   HOME_MAIN.hidden = true;
   PAGE_VIEW.hidden = false;
   PAGE_VIEW.innerHTML = html;
+  PAGE_VIEW.classList.remove("page-anim");
+  void PAGE_VIEW.offsetWidth;
+  PAGE_VIEW.classList.add("page-anim");
   if (!keepScroll) window.scrollTo(0, 0);
   observeReveals();
 }
@@ -1969,6 +2100,7 @@ function renderHome(keepScroll){
   renderCatTiles();
   renderSpotlight();
   renderRecent();
+  tickDrop();
   observeReveals();
 }
 
@@ -2198,7 +2330,7 @@ function renderRewardsPage(){
 
 /* --- router --- */
 function syncBottomNav(r){
-  const map = { shop:"#bbShop", cat:"#bbShop", item:"#bbShop", search:"#bbShop", saved:"#bbSaved", bag:"#bbBag" };
+  const map = { shop:"#bbShop", cat:"#bbShop", item:"#bbShop", search:"#bbShop", fit:"#bbShop", swipe:"#bbShop", saved:"#bbSaved", bag:"#bbBag" };
   const on = map[r.type] || "";
   ["#bbShop","#bbSaved","#bbBag"].forEach(sel => {
     const el = $(sel);
@@ -2216,6 +2348,8 @@ function renderRoute(){
   if (r.type === "saved") { renderSavedPage(); return; }
   if (r.type === "bag") { renderBagPage(); return; }
   if (r.type === "search") { renderSearchPage(); return; }
+  if (r.type === "fit") { renderFitPage(); return; }
+  if (r.type === "swipe") { renderSwipePage(); return; }
   if (r.type === "size") { renderSizePage(); return; }
   if (r.type === "rewards") { renderRewardsPage(); return; }
   if (r.type === "section") { renderSectionPage(r.id); return; }
@@ -2290,6 +2424,264 @@ if (CONFIG.logo) {
 syncCounts();
 renderRoute();
 observeReveals();
+
+/* ============================================================
+   v32 — APP FEEL: install button, next-drop countdown,
+   fit builder (#/fit), swipe deck (#/swipe)
+   ============================================================ */
+
+/* ---------- install button ---------- */
+let deferredPrompt = null;
+function isStandalone(){
+  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+}
+function showInstallBtn(on){
+  const b = $("#btnInstall");
+  if (b) b.classList.toggle("show", !!on);
+}
+function isIOS(){
+  const ua = navigator.userAgent || "";
+  return /iPad|iPhone|iPod/.test(ua) || (ua.indexOf("Macintosh") !== -1 && "ontouchend" in document);
+}
+function installHelpText(){
+  if (isIOS()) return 'Tap the <b>Share</b> button at the bottom, scroll down and tap <b>Add to Home Screen</b>.';
+  if (/Android/i.test(navigator.userAgent || "")) return 'Tap the browser menu (<b>⋮</b>) at the top, then <b>Install app</b> or <b>Add to Home screen</b>.';
+  return 'Open the browser menu and choose <b>Install app</b> (or Add to Home screen).';
+}
+function renderInstallSheet(){
+  sheet.className = "sheet modal";
+  sheet.innerHTML =
+    sheetHead("INSTALL OMEN", "Put the store on your home screen") +
+    '<div class="sheet-body">' +
+      '<div class="pm-note" style="margin-bottom:12px">' + IC.check + '<span>OMEN opens full-screen like a real app, and your bag and saved items stay on this phone.</span></div>' +
+      '<p class="bag-note">' + installHelpText() + '</p>' +
+      '<button class="btn solid block" data-close type="button">Got it</button>' +
+    '</div>';
+}
+function omenInstall(){
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; }).catch(() => {});
+    return;
+  }
+  openSheet("install");
+}
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!isStandalone()) showInstallBtn(true);
+});
+window.addEventListener("appinstalled", () => { deferredPrompt = null; showInstallBtn(false); toast("OMEN installed ✓"); });
+(function initInstall(){
+  showInstallBtn(!isStandalone());
+  const b = $("#btnInstall");
+  if (b) b.addEventListener("click", omenInstall);
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+})();
+
+/* ---------- next-drop countdown ---------- */
+function tickDrop(){
+  const d = CONFIG.drop || {};
+  const sec = $("#dropSec");
+  if (!sec) return;
+  if (d.on === false) { sec.hidden = true; return; }
+  sec.hidden = false;
+  const titleEl = $("#dropTitle"), noteEl = $("#dropNote"), card = sec.querySelector(".drop-card");
+  if (titleEl) titleEl.textContent = d.title || "NEW DROP";
+  if (noteEl) noteEl.textContent = d.note || "";
+  const notify = $("#dropNotify");
+  if (notify) notify.href = waLink("Hi " + CONFIG.brand + " 👋 please notify me when the " + (d.title || "next drop") + " is live.");
+  const when = new Date(d.at || "").getTime();
+  const cd = $("#dropCd");
+  if (!when || isNaN(when)) { if (cd) cd.hidden = true; return; }
+  if (cd) cd.hidden = false;
+  const tick = () => {
+    const left = when - Date.now();
+    const pad = n => (n < 10 ? "0" : "") + n;
+    if (left <= 0) {
+      if (card) card.classList.add("go-live");
+      if (noteEl) noteEl.textContent = (d.title || "The drop") + " is live now.";
+      if (notify) notify.textContent = "Shop the drop on WhatsApp";
+      if (dropTimer) { clearInterval(dropTimer); dropTimer = null; }
+      return;
+    }
+    if (card) card.classList.remove("go-live");
+    const t = Math.floor(left / 1000);
+    const set = (id, v) => { const el = $(id); if (el) el.textContent = pad(v); };
+    set("#cdD", Math.floor(t / 86400));
+    set("#cdH", Math.floor((t % 86400) / 3600));
+    set("#cdM", Math.floor((t % 3600) / 60));
+    set("#cdS", t % 60);
+  };
+  tick();
+  if (dropTimer) clearInterval(dropTimer);
+  if (when - Date.now() > 0) dropTimer = setInterval(tick, 1000);
+}
+
+/* ---------- fit builder (#/fit) ---------- */
+function fitTotals(){
+  const list = fitSel.map(byId).filter(Boolean);
+  let allPriced = true, sum = 0;
+  list.forEach(p => { if (isPriced(p)) sum += p.price; else allPriced = false; });
+  return { list, allPriced, sum };
+}
+function toggleFit(id){
+  const i = fitSel.indexOf(id);
+  if (i >= 0) fitSel.splice(i, 1); else fitSel.push(id);
+  save("omen_fit_v1", fitSel);
+  renderFitPage(true);
+}
+function clearFit(){ fitSel = []; save("omen_fit_v1", fitSel); renderFitPage(true); }
+function fitMessage(){
+  const t = fitTotals();
+  let msg = "Hi " + CONFIG.brand + " 👋 I styled this fit on your site:\n";
+  msg += t.list.map(p => "• " + p.name + " — " + CONFIG.site + "#/item/" + p.id).join("\n");
+  msg += t.allPriced ? "\nTotal: " + money(t.sum) : "\nPrice: please confirm on WhatsApp";
+  msg += "\nSizes: \nName: \nDelivery address: ";
+  return msg;
+}
+function sendFit(){
+  if (!fitSel.length) { toast("Pick at least one piece"); return; }
+  window.open(waLink(fitMessage()), "_blank", "noopener");
+}
+function renderFitPage(keepScroll){
+  const t = fitTotals();
+  const tiles = CONFIG.products.map(p => {
+    const on = fitSel.includes(p.id);
+    return '<button type="button" class="fit-item' + (on ? " on" : "") + '" aria-pressed="' + on + '" onclick="toggleFit(\'' + p.id + '\')">' +
+      '<span class="shot ' + p.cat + '"><span class="art">' + garmentArt(p) + '</span></span>' +
+      '<strong>' + esc(p.name) + '</strong>' +
+      '<em>' + (isPriced(p) ? esc(money(p.price)) : "DM for price") + '</em>' +
+    '</button>';
+  }).join("");
+  showPage(
+    '<div class="wrap page-pad" style="padding-bottom:150px">' +
+      '<nav class="crumb"><a href="#/">← Home</a><span>/</span><span>Style a fit</span></nav>' +
+      '<div class="page-head"><h1>STYLE A FIT</h1><p class="note">Tap pieces to build a full fit, then send it in one WhatsApp message.</p></div>' +
+      '<div class="fit-grid" id="fitGrid">' + tiles + '</div>' +
+      (t.list.length
+        ? '<div class="fit-bar">' +
+            '<div class="fit-sum"><b>' + t.list.length + ' piece' + (t.list.length === 1 ? "" : "s") + (t.allPriced ? " · " + esc(money(t.sum)) : " · price on WhatsApp") + '</b>' +
+              t.list.map(p => esc(p.name)).join(" + ") + '</div>' +
+            '<button class="btn wa" type="button" onclick="sendFit()">' + IC.wa + ' Send</button>' +
+            '<button class="btn ghost" type="button" onclick="clearFit()">Clear</button>' +
+          '</div>'
+        : '<p class="bag-note">Nothing picked yet — tap any piece above. Your picks stay here until you clear them.</p>') +
+      '<div class="back-row"><a class="btn ghost" href="#/shop">← Shop all</a><a class="btn ghost" href="#/swipe">Swipe the drops</a></div>' +
+    '</div>',
+    keepScroll
+  );
+  document.title = "Style a fit — " + CONFIG.brand;
+}
+
+/* ---------- swipe deck (#/swipe) ---------- */
+function startSwipeDeck(){ swipeIds = CONFIG.products.map(p => p.id); swipeIdx = 0; }
+function swipeReset(){ startSwipeDeck(); renderSwipeDeck(); }
+function swipeNext(dir){
+  const id = swipeIds[swipeIdx];
+  if (!id) return;
+  swipeIdx++;
+  if (dir === 1) {
+    if (!saved.includes(id)) { saved.push(id); save("omen_saved_v2", saved); syncCounts(); toast("Saved ♥"); }
+  }
+  renderSwipeDeck();
+}
+function swipeCardHTML(id, cls){
+  const p = byId(id);
+  if (!p) return "";
+  return '<article class="swipe-card ' + cls + '"' + (cls === "top" ? ' id="swipeTop"' : "") + '>' +
+    '<span class="shot ' + p.cat + '">' + shotInner(p, true) + '</span>' +
+    '<span class="sc-tag save">SAVE ♥</span><span class="sc-tag skip">SKIP</span>' +
+    '<div class="sc-info"><em>' + esc(catLabel(p.cat)) + '</em><strong>' + esc(p.name) + '</strong>' +
+      (isPriced(p) ? '<span class="price">' + esc(money(p.price)) + '</span>' : '<span class="price">DM for price</span>') +
+    '</div>' +
+  '</article>';
+}
+function bindSwipeDrag(id){
+  const top = $("#swipeTop"), stage = $("#swipeStage");
+  if (!top || !stage) return;
+  let sx = 0, sy = 0, dx = 0, dy = 0, down = false, moved = false, pid = null;
+  const tagS = top.querySelector(".sc-tag.save"), tagK = top.querySelector(".sc-tag.skip");
+  function apply(){
+    top.style.transform = "translate(" + dx + "px," + dy + "px) rotate(" + (dx / 18) + "deg)";
+    if (tagS) tagS.style.opacity = String(Math.max(0, Math.min(1, dx / 70)));
+    if (tagK) tagK.style.opacity = String(Math.max(0, Math.min(1, -dx / 70)));
+  }
+  function end(){
+    if (!down) return;
+    down = false;
+    try { if (pid != null) top.releasePointerCapture(pid); } catch (e) {}
+    const dist = Math.abs(dx);
+    if (dist > 84) {
+      const dir = dx > 0 ? 1 : -1;
+      top.style.transition = "transform .28s ease, opacity .28s ease";
+      top.style.transform = "translate(" + (dir * 640) + "px," + (dy + 60) + "px) rotate(" + (dir * 24) + "deg)";
+      top.style.opacity = "0";
+      setTimeout(() => swipeNext(dir), 240);
+    } else if (!moved) {
+      location.hash = "#/item/" + id;
+    } else {
+      top.style.transition = "transform .22s cubic-bezier(.2,.8,.2,1)";
+      top.style.transform = "";
+      if (tagS) tagS.style.opacity = "0";
+      if (tagK) tagK.style.opacity = "0";
+    }
+  }
+  top.addEventListener("pointerdown", e => {
+    if (e.button && e.button !== 0) return;
+    down = true; moved = false; pid = e.pointerId; dx = 0; dy = 0;
+    sx = e.clientX; sy = e.clientY;
+    top.style.transition = "none";
+    try { top.setPointerCapture(pid); } catch (err) {}
+  });
+  top.addEventListener("pointermove", e => {
+    if (!down) return;
+    dx = e.clientX - sx; dy = (e.clientY - sy) * 0.35;
+    if (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8) moved = true;
+    apply();
+  });
+  top.addEventListener("pointerup", end);
+  top.addEventListener("pointercancel", () => {
+    down = false; moved = false;
+    if (top) { top.style.transition = "transform .22s ease"; top.style.transform = ""; if (tagS) tagS.style.opacity = "0"; if (tagK) tagK.style.opacity = "0"; }
+  });
+}
+function renderSwipeDeck(){
+  const box = $("#swipeBox");
+  if (!box) return;
+  const cur = swipeIds[swipeIdx], next = swipeIds[swipeIdx + 1];
+  if (!cur) {
+    box.innerHTML = '<div class="swipe-done"><strong>THAT\'S EVERY DROP</strong>' +
+      '<p>You went through all ' + swipeIds.length + ' pieces. Saved: ' + saved.length + '</p>' +
+      '<button class="btn solid" type="button" onclick="swipeReset()">Go again</button></div>';
+    return;
+  }
+  box.innerHTML = '<div class="swipe-stage" id="swipeStage">' +
+      (next ? swipeCardHTML(next, "back") : "") +
+      swipeCardHTML(cur, "top") +
+    '</div>' +
+    '<div class="swipe-actions">' +
+      '<button class="nope" type="button" aria-label="Skip" onclick="swipeNext(-1)">✕</button>' +
+      '<button class="yes" type="button" aria-label="Save" onclick="swipeNext(1)">♥</button>' +
+    '</div>' +
+    '<p class="swipe-hint">Swipe right to save · left to skip · tap to open</p>';
+  bindSwipeDrag(cur);
+}
+function renderSwipePage(){
+  startSwipeDeck();
+  showPage(
+    '<div class="wrap page-pad">' +
+      '<nav class="crumb"><a href="#/">← Home</a><span>/</span><span>Swipe the drops</span></nav>' +
+      '<div class="page-head"><h1>SWIPE</h1><p class="note">Left to skip · right to save · tap to open the piece.</p></div>' +
+      '<div class="swipe-wrap" id="swipeBox"></div>' +
+      '<div class="back-row"><a class="btn ghost" href="#/shop">← Shop all</a><a class="btn ghost" href="#/fit">Style a fit</a></div>' +
+    '</div>'
+  );
+  document.title = "Swipe the drops — " + CONFIG.brand;
+  renderSwipeDeck();
+}
 
 /* structured data for Google / social previews */
 (function(){
