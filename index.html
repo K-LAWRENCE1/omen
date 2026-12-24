@@ -525,6 +525,13 @@ footer{border-top:1px solid var(--line);padding:40px 0 40px}
 .ord-total{font-weight:800;font-size:14px;margin-bottom:12px}
 .ord-acts{display:flex;flex-wrap:wrap;gap:8px}
 .ord-acts .btn{padding:11px 16px;font-size:13px}
+.addr-box{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:14px}
+.addr-box label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted);margin:0 0 5px}
+.addr-box input,.addr-box textarea,.addr-box select{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:12px 13px;color:var(--bone);font:inherit;font-size:16px;margin-bottom:10px}
+.addr-box textarea{min-height:78px;resize:vertical;line-height:1.4}
+.addr-box select{appearance:none;-webkit-appearance:none}
+.addr-box select option{background:#141417;color:#f4f1ea}
+.ord-addr{font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.4}
 .search-page .search{margin-bottom:4px}
 
 /* ---------- Liquid glass search ---------- */
@@ -949,6 +956,76 @@ header{padding-top:env(safe-area-inset-top)}
 .swipe-done{text-align:center;padding:26px 12px}
 .swipe-done strong{display:block;font-family:var(--display);font-size:22px;margin-bottom:8px}
 .swipe-done p{color:var(--muted);font-size:13px;margin-bottom:14px}
+
+/* ============================================================
+   v35 — EVERYTHING LIQUID GLASS
+   ============================================================ */
+body{background:radial-gradient(120% 85% at 50% 0%,#111116 0%,#070709 58%)}
+.site-blobs i{filter:blur(72px);opacity:.85}
+.site-blobs:after{content:"";position:absolute;inset:-22%;background:radial-gradient(46% 30% at 22% 12%,rgba(255,255,255,.11),transparent 62%),radial-gradient(42% 28% at 82% 78%,rgba(255,255,255,.07),transparent 62%);animation:glareDrift 26s ease-in-out infinite alternate;will-change:transform;pointer-events:none}
+@keyframes glareDrift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.site-blobs:after{animation:none}}
+
+body .card,
+body .cat-tile,
+body .spot-slide,
+body .about-card,
+body .rw-card,
+body .ord-card,
+body .rev-card,
+body .combo-card,
+body .addr-box,
+body .pay-card,
+body .drop-card,
+body .fit-box,
+body .fit-item,
+body .cat-hero,
+body .page-empty,
+body .sr-row,
+body .bag-item,
+body .chip,
+body .size-opt,
+body .qty,
+body .btn.ghost,
+body .ql,
+body .glass,
+body .crumb,
+body .hero-search,
+body .hero-search em,
+body .search input,
+body .sheet,
+body .sheet-head{
+  background-color:rgba(255,255,255,.09);
+  background-image:linear-gradient(138deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.09) 22%,rgba(255,255,255,0) 46%,rgba(255,255,255,.05) 76%,rgba(255,255,255,.18) 100%);
+  border:1px solid rgba(255,255,255,.46);
+  -webkit-backdrop-filter:blur(42px) saturate(2.6);
+  backdrop-filter:blur(42px) saturate(2.6);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.78),inset 0 -1px 0 rgba(255,255,255,.18),0 20px 48px rgba(0,0,0,.42);
+}
+body .sheet{background-color:rgba(20,20,25,.34)}
+body .chip.on,body .size-opt.on,body .chip.saved.on,body .btn.solid,body .btn.wa{animation:none}
+body .card,body .cat-tile,body .rw-card,body .ord-card,body .rev-card,body .combo-card,body .glass,body .ql,body .fit-box,body .cat-hero,body .spot-slide,body .about-card{background-size:220% 220%,auto;animation:liquidDrift 12s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){body .card,body .cat-tile,body .rw-card,body .ord-card,body .rev-card,body .combo-card,body .glass,body .ql,body .fit-box,body .cat-hero,body .spot-slide,body .about-card{animation:none}}
+/* v35b: brighter colour behind the glass + gloss on the garment shots */
+.site-blobs i:nth-child(1){width:430px;height:430px;background:#e8322a;opacity:.9}
+.site-blobs i:nth-child(2){width:390px;height:390px;background:#6b7cb4;opacity:.85}
+.site-blobs i:nth-child(3){width:330px;height:330px;background:#ff9a63;opacity:.7}
+.site-blobs i:nth-child(4){width:380px;height:380px;background:#c2312a;opacity:.8}
+body .shot:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(136deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.02) 30%,rgba(255,255,255,0) 52%,rgba(255,255,255,.08) 100%)}
+body .card .meta,body .sr-txt em{color:#ece7db}
+body .card .price.ask{color:#fff}
+/* v35b: lighter shot backdrops so the garment art reads on the glass */
+body .shot.tees{background:radial-gradient(120% 100% at 78% 0%,#41454f,#111115 72%)}
+body .shot.croptees{background:radial-gradient(120% 100% at 78% 0%,#553148,#111115 72%)}
+body .shot.tanks{background:radial-gradient(120% 100% at 78% 0%,#4d3f28,#111115 72%)}
+body .shot.hoodies{background:radial-gradient(120% 100% at 78% 0%,#4b362c,#111115 72%)}
+body .shot.henley{background:radial-gradient(120% 100% at 78% 0%,#3d4b45,#111115 72%)}
+body .shot.jorts{background:radial-gradient(120% 100% at 78% 0%,#2d4057,#111115 72%)}
+body .shot.pants{background:radial-gradient(120% 100% at 78% 0%,#373d42,#111115 72%)}
+body .shot.caps{background:radial-gradient(120% 100% at 78% 0%,#33463b,#111115 72%)}
+body .shot.jackets{background:radial-gradient(120% 100% at 78% 0%,#44353a,#111115 72%)}
+/* keep crisp text on the wet glass */
+body .card,body .ord-card,body .rev-card,body .combo-card,body .rw-card,body .addr-box,body .fit-box,body .page-empty{text-shadow:0 1px 2px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -1062,7 +1139,6 @@ header{padding-top:env(safe-area-inset-top)}
         <a class="ql glass" href="#/fit"><b>STYLE A FIT</b><span>Pick pieces, build a full fit, send it in one message →</span></a>
         <a class="ql glass" href="#/swipe"><b>SWIPE THE DROPS</b><span>Left to skip · right to save · tap to open →</span></a>
         <a class="ql glass" href="#/combos"><b>COMBO SETS</b><span>Full looks bundled — send the set on WhatsApp →</span></a>
-        <a class="ql glass" href="#/delivery"><b>DELIVERY</b><span>Pick your area, see the fee, send it in one tap →</span></a>
       </div>
     </div>
   </section>
@@ -1233,7 +1309,6 @@ header{padding-top:env(safe-area-inset-top)}
         <li><a href="#/swipe">Swipe the drops</a></li>
         <li><a href="#/rewards">Rewards</a></li>
         <li><a href="#/combos">Combo sets</a></li>
-        <li><a href="#/delivery">Delivery</a></li>
         <li><a href="#/reviews">Fit gallery</a></li>
         <li><a href="#/orders">My orders</a></li>
         <li><a href="#/bag">Your bag</a></li>
@@ -1510,6 +1585,7 @@ let fitSel = load("omen_fit_v1", []);     // fit builder: picked product ids
 let swipeIds = [], swipeIdx = 0;          // swipe deck: order + position
 let dropTimer = null;                     // next-drop countdown interval
 let orders = load("omen_orders_v1", []);      // v33: order history saved on this phone
+let deliver = load("omen_deliver_v1", {});    // v34: name / phone / address for delivery
 
 /* ---------- icons ---------- */
 const IC = {
@@ -1687,13 +1763,18 @@ function closeSheet(){
   if (lastFocus && lastFocus.focus) setTimeout(() => lastFocus.focus(), 30);
 }
 
-function orderMessage(lines){
+function orderMessage(lines, extra){
+  extra = extra || {};
   let msg = "Hi " + CONFIG.brand + " 👋 I want to order:\n";
   msg += lines.map(l => "• " + l.qty + "× " + l.name + " — Size " + l.size + (l.id ? "\n  " + CONFIG.site + "#/item/" + l.id : "")).join("\n");
   let allPriced = true, sum = 0;
   lines.forEach(l => { const p = byId(l.id); if (p && isPriced(p)) sum += p.price * l.qty; else allPriced = false; });
   msg += allPriced ? "\nSubtotal: " + money(sum) : "\nPrice: please confirm on WhatsApp";
-  msg += "\nName: \nDelivery address: ";
+  msg += "\nName: " + (extra.name || "");
+  msg += "\nPhone: " + (extra.phone || "");
+  msg += "\nDelivery address: " + (extra.address || "");
+  const zname = extra.zone && zoneById(extra.zone) ? zoneById(extra.zone).name : "";
+  if (zname) msg += "\nArea: " + zname;
   return msg;
 }
 
@@ -1712,6 +1793,10 @@ function renderSheet(){
 function payOrderLines(){
   return bag.map(l => ({ id: l.id, size: l.size, qty: l.qty, name: byId(l.id) ? byId(l.id).name : l.id }));
 }
+function readDeliver(){
+  const g = id => { const el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; };
+  return { name: g("ordName") || deliver.name || "", phone: g("ordPhone") || deliver.phone || "", address: g("ordAddress") || deliver.address || "", zone: g("ordZone") || deliver.zone || "" };
+}
 
 function renderPaySheet(){
   const b = CONFIG.bank || {};
@@ -1719,11 +1804,20 @@ function renderPaySheet(){
   const items = payOrderLines();
   const amt = t.allPriced ? money(t.sum) : "Confirmed before you pay";
   const list = items.map(i => '<li>• ' + esc(i.qty + "× " + i.name) + ' — Size ' + esc(i.size) + '</li>').join("");
+  const zones = (CONFIG.delivery && CONFIG.delivery.zones) || [];
+  const zopts = '<option value="">Pick your area (optional)</option>' + zones.map(z => '<option value="' + esc(z.id) + '"' + (deliver.zone === z.id ? " selected" : "") + '>' + esc(z.name) + '</option>').join("");
   sheet.className = "sheet modal";
   sheet.innerHTML =
     sheetHead("PAY BY TRANSFER", "Bank transfer · then send your proof") +
     '<div class="sheet-body">' +
       '<ul class="pay-steps">' + list + '</ul>' +
+      '<div class="addr-box">' +
+        '<div class="fit-lbl">Deliver to</div>' +
+        '<label for="ordName">Your name</label><input id="ordName" type="text" autocomplete="name" placeholder="Full name" value="' + esc(deliver.name || "") + '">' +
+        '<label for="ordPhone">Phone</label><input id="ordPhone" type="tel" autocomplete="tel" placeholder="08…" value="' + esc(deliver.phone || "") + '">' +
+        '<label for="ordAddress">Delivery address</label><textarea id="ordAddress" autocomplete="street-address" placeholder="House number, street, area, nearest landmark">' + esc(deliver.address || "") + '</textarea>' +
+        '<label for="ordZone">Area</label><select id="ordZone">' + zopts + '</select>' +
+      '</div>' +
       '<div class="pay-card" style="margin-top:14px">' +
         '<div class="pay-row"><span>Bank</span><b>' + esc(b.bank || "") + '</b></div>' +
         '<div class="pay-row"><span>Account number</span><b class="pay-num">' + esc(b.number || "") + '</b></div>' +
@@ -1846,7 +1940,7 @@ function bagBodyHTML(){
     (t.allPriced ? '<div class="bag-sum"><span>Subtotal</span><span class="v">' + esc(money(t.sum)) + '</span></div>' : '') +
     '<p class="bag-note">' + (t.allPriced ? '' : 'Price is confirmed with you on WhatsApp. ') + 'Tap <b>Pay</b> to see the bank account, transfer, then send your proof on WhatsApp.</p>' +
     '<button class="btn solid block" data-pay type="button" style="margin-bottom:10px">Pay by bank transfer</button>' +
-    '<a class="btn wa block" id="checkoutWa" href="' + esc(waLink(orderMessage(bag.map(l => ({ id:l.id, size:l.size, qty:l.qty, name: byId(l.id) ? byId(l.id).name : l.id }))))) + '" target="_blank" rel="noopener">' + IC.wa + ' Order on WhatsApp instead</a>';
+    '<a class="btn wa block" id="checkoutWa" href="' + esc(waLink(orderMessage(bag.map(l => ({ id:l.id, size:l.size, qty:l.qty, name: byId(l.id) ? byId(l.id).name : l.id })), deliver))) + '" target="_blank" rel="noopener">' + IC.wa + ' Order on WhatsApp instead</a>';
 }
 
 function renderBagPage(keepScroll){
@@ -1987,7 +2081,7 @@ document.addEventListener("click", e => {
   }
 
   const cwa = t.closest("#checkoutWa");
-  if (cwa) { saveOrder(payOrderLines(), "wa"); }
+  if (cwa) { saveOrder(payOrderLines(), "wa", deliver); }
 
   // pay sheet
   const payBtn = t.closest("[data-pay]");
@@ -2005,8 +2099,13 @@ document.addEventListener("click", e => {
   if (paidBtn) {
     e.preventDefault();
     if (!bag.length) { closeSheet(); return; }
-    saveOrder(payOrderLines(), "paid");
-    const msg = orderMessage(payOrderLines()) + "\n\nI have paid ✅ Payment proof attached below.";
+    const d = readDeliver();
+    if (!d.name) { toast("Write your name first"); const el = document.getElementById("ordName"); if (el) el.focus(); return; }
+    if (!d.address) { toast("Write your delivery address"); const el = document.getElementById("ordAddress"); if (el) el.focus(); return; }
+    deliver = d;
+    save("omen_deliver_v1", deliver);
+    saveOrder(payOrderLines(), "paid", deliver);
+    const msg = orderMessage(payOrderLines(), deliver) + "\n\nI have paid ✅ Payment proof attached below.";
     window.open(waLink(msg), "_blank");
     return;
   }
@@ -2077,7 +2176,6 @@ function parseRoute(){
   if (hs.indexOf("#/swipe") === 0) return { type:"swipe" };
   if (hs.indexOf("#/size") === 0) return { type:"size" };
   if (hs.indexOf("#/rewards") === 0) return { type:"rewards" };
-  if (hs.indexOf("#/delivery") === 0) return { type:"delivery" };
   if (hs.indexOf("#/combos") === 0) return { type:"combos" };
   if (hs.indexOf("#/reviews") === 0) return { type:"reviews" };
   if (hs.indexOf("#/orders") === 0) return { type:"orders" };
@@ -2287,8 +2385,8 @@ function renderCatPage(catId, keepScroll){
       '<div class="grid">' + list.map(cardHTML).join("") + '</div>' +
       '<div class="cat-help">' +
         '<h3>Not sure of your size?</h3>' +
-        '<p>Open any item and tap “Size guide” for the chart + Find my fit. Or send us your usual size on WhatsApp — we\'ll tell you what fits before you pay.</p>' +
-        '<a class="btn wa" href="' + esc(waLink("Hi " + CONFIG.brand + " 👋 I need help choosing a size from " + cat.label + ".")) + '" target="_blank" rel="noopener">' + IC.wa + ' Ask about sizing</a>' +
+        '<p>Open any item and tap “Size guide” for the chart + Find my fit. Check your chest measurement against the chart, then pick your size.</p>' +
+        '<a class="btn ghost" href="#/size">Open the size guide →</a>' +
       '</div>' +
       '<div class="cat-foot"><h3>More in the shop</h3><div class="chips">' +
         others.map(c => '<a class="chip" href="#/cat/' + c.id + '">' + esc(c.label) + '</a>').join("") +
@@ -2336,8 +2434,8 @@ function renderItemPage(id, keepScroll){
             '<div class="qty"><button data-pq="-1" aria-label="Less">−</button><span>' + pageState.qty + '</span><button data-pq="1" aria-label="More">+</button></div>' +
           '</div>' +
           '<div class="pm-actions">' +
-            '<button class="btn wa block" data-porder ' + (pageState.size ? "" : "disabled") + '>' + IC.wa + ' Order now on WhatsApp</button>' +
             '<button class="btn solid block" data-padd ' + (pageState.size ? "" : "disabled") + '>Add to bag</button>' +
+            '<a class="btn ghost block" href="#/bag">View bag' + (bagQty() ? ' (' + bagQty() + ')' : '') + ' →</a>' +
             '<div class="mini-row">' +
               '<button class="btn ghost ' + (isFav ? "on" : "") + '" data-pfav>' + (isFav ? "♥ Saved" : "♡ Save") + '</button>' +
               '<button class="btn ghost" data-pshare>Share</button>' +
@@ -2408,7 +2506,7 @@ const zoneById = id => ((CONFIG.delivery && CONFIG.delivery.zones) || []).find(z
 const hasFee = z => !!z && typeof z.fee === "number" && z.fee > 0;
 
 /* --- order history (this phone) --- */
-function saveOrder(lines, src){
+function saveOrder(lines, src, dly){
   if (!lines || !lines.length) return;
   let allPriced = true, sum = 0;
   const clean = lines.map(l => {
@@ -2419,7 +2517,7 @@ function saveOrder(lines, src){
   });
   const d = new Date();
   const ref = "OM" + String(d.getDate()).padStart(2, "0") + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(Math.floor(Math.random() * 900) + 100);
-  orders.unshift({ ref: ref, at: d.getTime(), lines: clean, total: allPriced ? sum : null, src: src || "" });
+  orders.unshift({ ref: ref, at: d.getTime(), lines: clean, total: allPriced ? sum : null, src: src || "", deliver: dly && dly.address ? { name: dly.name || "", phone: dly.phone || "", address: dly.address || "", zone: dly.zone || "" } : null });
   if (orders.length > 25) orders.length = 25;
   save("omen_orders_v1", orders);
 }
@@ -2567,6 +2665,7 @@ function renderOrdersPage(keepScroll){
     return '<div class="ord-card">' +
       '<div class="ord-top"><span class="ord-ref">' + esc(o.ref) + '</span><span>' + esc(orderWhen(o.at)) + '</span></div>' +
       '<ul class="ord-lines">' + rows + '</ul>' +
+      (o.deliver && o.deliver.address ? '<div class="ord-addr">' + esc((o.deliver.name ? o.deliver.name + " · " : "") + o.deliver.address + (o.deliver.zone && zoneById(o.deliver.zone) ? " · " + zoneById(o.deliver.zone).name : "")) + '</div>' : '') +
       '<div class="ord-total">' + (o.total === null || o.total === undefined ? "Price confirmed on WhatsApp" : esc(money(o.total))) + '</div>' +
       '<div class="ord-acts">' +
         '<button class="btn solid" type="button" data-reorder="' + i + '">Reorder</button>' +
@@ -2610,7 +2709,6 @@ function renderRoute(){
   if (r.type === "swipe") { renderSwipePage(); return; }
   if (r.type === "size") { renderSizePage(); return; }
   if (r.type === "rewards") { renderRewardsPage(); return; }
-  if (r.type === "delivery") { renderDeliveryPage(); return; }
   if (r.type === "combos") { renderCombosPage(); return; }
   if (r.type === "reviews") { renderReviewsPage(); return; }
   if (r.type === "orders") { renderOrdersPage(); return; }
