@@ -1,5 +1,5 @@
 /* OMEN app shell — bump CACHE when index.html changes */
-const CACHE = "omen-v35";
+const CACHE = "omen-v36";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "logo.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
