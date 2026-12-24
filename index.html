@@ -504,6 +504,27 @@ footer{border-top:1px solid var(--line);padding:40px 0 40px}
 .rw-list li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#d9d5cc}
 .rw-list li:before{content:"◆";color:var(--red);font-size:11px;line-height:1.7}
 .rw-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--bone);margin-bottom:14px}
+/* ---------- v33: delivery zones · combos · fit gallery · my orders ---------- */
+.zone-result{margin-top:4px}
+.zone-fee{font-family:var(--display);font-size:19px;margin:2px 0 10px;line-height:1.15}
+.combo-card{margin-bottom:14px}
+.combo-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.combo-head h4{margin:0}
+.combo-price{font-family:var(--label);font-size:12px;white-space:nowrap;color:var(--bone)}
+.rev-card{border:1px solid var(--line);background:var(--ink-2);border-radius:20px;padding:16px;margin-bottom:12px}
+.rev-top{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.rev-top b{color:var(--bone);font-size:13px}
+.rev-card p{font-size:14px;color:#d9d5cc;line-height:1.5}
+.rev-photo{margin-top:10px;border-radius:14px;overflow:hidden}
+.rev-photo img{width:100%;display:block}
+.ord-card{border:1px solid var(--line);background:var(--ink-2);border-radius:20px;padding:16px;margin-bottom:12px}
+.ord-top{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.ord-ref{font-family:var(--label);letter-spacing:.12em;color:var(--bone)}
+.ord-lines{list-style:none;display:grid;gap:4px;font-size:14px;margin-bottom:10px}
+.ord-lines em{font-style:normal;color:var(--muted);font-size:12.5px}
+.ord-total{font-weight:800;font-size:14px;margin-bottom:12px}
+.ord-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ord-acts .btn{padding:11px 16px;font-size:13px}
 .search-page .search{margin-bottom:4px}
 
 /* ---------- Liquid glass search ---------- */
@@ -1040,6 +1061,8 @@ header{padding-top:env(safe-area-inset-top)}
       <div class="quick-grid">
         <a class="ql glass" href="#/fit"><b>STYLE A FIT</b><span>Pick pieces, build a full fit, send it in one message →</span></a>
         <a class="ql glass" href="#/swipe"><b>SWIPE THE DROPS</b><span>Left to skip · right to save · tap to open →</span></a>
+        <a class="ql glass" href="#/combos"><b>COMBO SETS</b><span>Full looks bundled — send the set on WhatsApp →</span></a>
+        <a class="ql glass" href="#/delivery"><b>DELIVERY</b><span>Pick your area, see the fee, send it in one tap →</span></a>
       </div>
     </div>
   </section>
@@ -1209,6 +1232,10 @@ header{padding-top:env(safe-area-inset-top)}
         <li><a href="#/fit">Style a fit</a></li>
         <li><a href="#/swipe">Swipe the drops</a></li>
         <li><a href="#/rewards">Rewards</a></li>
+        <li><a href="#/combos">Combo sets</a></li>
+        <li><a href="#/delivery">Delivery</a></li>
+        <li><a href="#/reviews">Fit gallery</a></li>
+        <li><a href="#/orders">My orders</a></li>
         <li><a href="#/bag">Your bag</a></li>
         <li><a href="#/saved">Saved</a></li>
         <li><a href="#/how">How to order</a></li>
@@ -1335,7 +1362,35 @@ const CONFIG = {
     title: "NEW YEAR DROP",
     note: "Fresh pieces land 1 January, 8pm. Tap notify and we'll message you the moment it's live.",
     at: "2027-01-01T20:00:00+01:00"
-  }
+  },
+
+  /* Delivery zones (v33) — give a zone fee: 2500 to show a real price.
+     fee: null shows "Delivery fee confirmed on WhatsApp". Add eta: "1-2 days" if you want. */
+  delivery: {
+    on: true,
+    note: "Delivery is arranged with you on WhatsApp once your order is confirmed. Pick your area and we'll put it in your order message.",
+    zones: [
+      { id:"lekki",    name:"Lekki / Ajah / Sangotedo",              fee:null },
+      { id:"island",   name:"Lagos Island — VI, Ikoyi, Ikate",       fee:null },
+      { id:"mainland", name:"Lagos Mainland — Yaba, Surulere, Ikeja",fee:null },
+      { id:"outside",  name:"Outside Lagos (nationwide)",            fee:null }
+    ]
+  },
+
+  /* Combo sets (v33) — edit the product ids; add price: 25000 for a real bundle price. */
+  combos: {
+    on: true,
+    note: "Bundle prices are confirmed on WhatsApp — send the set and we quote you.",
+    list: [
+      { id:"everyday",    title:"THE EVERYDAY SET", items:["tee-classic","jorts","cap"],  price:null },
+      { id:"cold-nights", title:"COLD NIGHTS SET",  items:["hoodie","pants"],               price:null },
+      { id:"him-her",     title:"HIM & HER SET",    items:["tee-oversized","crop-female"], price:null }
+    ]
+  },
+
+  /* Fit gallery (v33) — REAL entries only.
+     { name:"Ada", item:"hoodie", size:"L", text:"...", photo:"photos/fit1.jpg", when:"Dec 2026" } */
+  reviews: []
 };
 
 /* ============================================================
@@ -1454,6 +1509,7 @@ let fitState = { h:1, f:1 };              // fit finder: height index / fit inde
 let fitSel = load("omen_fit_v1", []);     // fit builder: picked product ids
 let swipeIds = [], swipeIdx = 0;          // swipe deck: order + position
 let dropTimer = null;                     // next-drop countdown interval
+let orders = load("omen_orders_v1", []);      // v33: order history saved on this phone
 
 /* ---------- icons ---------- */
 const IC = {
@@ -1800,6 +1856,7 @@ function renderBagPage(keepScroll){
       '<nav class="crumb"><a href="#/">← Home</a><span>/</span><span>Your bag</span></nav>' +
       '<div class="page-head"><h1>YOUR BAG</h1><p class="note">' + (qty ? qty + ' item' + (qty === 1 ? "" : "s") + ' ready to order.' : 'Nothing in here yet.') + '</p></div>' +
       bagBodyHTML() +
+      '<a class="btn ghost block" href="#/orders" style="margin-bottom:10px">↺ My orders' + (orders.length ? " (" + orders.length + ")" : "") + '</a>' +
       '<div class="back-row"><a class="btn ghost" href="#/shop">← Keep shopping</a><a class="btn ghost" href="#/saved">Saved items</a></div>' +
     '</div>',
     keepScroll
@@ -1929,6 +1986,9 @@ document.addEventListener("click", e => {
     return;
   }
 
+  const cwa = t.closest("#checkoutWa");
+  if (cwa) { saveOrder(payOrderLines(), "wa"); }
+
   // pay sheet
   const payBtn = t.closest("[data-pay]");
   if (payBtn) { e.preventDefault(); openSheet("pay"); return; }
@@ -1945,10 +2005,17 @@ document.addEventListener("click", e => {
   if (paidBtn) {
     e.preventDefault();
     if (!bag.length) { closeSheet(); return; }
+    saveOrder(payOrderLines(), "paid");
     const msg = orderMessage(payOrderLines()) + "\n\nI have paid ✅ Payment proof attached below.";
     window.open(waLink(msg), "_blank");
     return;
   }
+
+  // v33: delivery zone + reorder
+  const zbtn = t.closest("[data-zone]");
+  if (zbtn) { e.preventDefault(); dZone = zbtn.dataset.zone; renderDeliveryPage(true); return; }
+  const rbtn = t.closest("[data-reorder]");
+  if (rbtn) { e.preventDefault(); reorder(rbtn.dataset.reorder); return; }
 
   // item page controls
   const psize = t.closest("[data-psize]");
@@ -1964,6 +2031,7 @@ document.addEventListener("click", e => {
   if (t.closest("[data-porder]")) {
     if (!pageState.size) { toast("Pick a size first"); return; }
     const p = byId(pageState.id);
+    saveOrder([{ id:p.id, name:p.name, size:pageState.size, qty:pageState.qty }], "item");
     window.open(waLink(orderMessage([{ id:p.id, name:p.name, size:pageState.size, qty:pageState.qty }])), "_blank", "noopener");
     return;
   }
@@ -2009,6 +2077,10 @@ function parseRoute(){
   if (hs.indexOf("#/swipe") === 0) return { type:"swipe" };
   if (hs.indexOf("#/size") === 0) return { type:"size" };
   if (hs.indexOf("#/rewards") === 0) return { type:"rewards" };
+  if (hs.indexOf("#/delivery") === 0) return { type:"delivery" };
+  if (hs.indexOf("#/combos") === 0) return { type:"combos" };
+  if (hs.indexOf("#/reviews") === 0) return { type:"reviews" };
+  if (hs.indexOf("#/orders") === 0) return { type:"orders" };
   if (hs === "#/vibe" || hs === "#/how" || hs === "#/faq" || hs === "#/about") return { type:"section", id: hs.slice(2) };
   return { type:"home" };
 }
@@ -2328,6 +2400,192 @@ function renderRewardsPage(){
   document.title = "Rewards — " + CONFIG.brand;
 }
 
+/* ============================================================
+   v33 — DELIVERY ZONES · COMBO SETS · FIT GALLERY · MY ORDERS
+   ============================================================ */
+let dZone = "";                             // chosen delivery zone id
+const zoneById = id => ((CONFIG.delivery && CONFIG.delivery.zones) || []).find(z => z.id === id);
+const hasFee = z => !!z && typeof z.fee === "number" && z.fee > 0;
+
+/* --- order history (this phone) --- */
+function saveOrder(lines, src){
+  if (!lines || !lines.length) return;
+  let allPriced = true, sum = 0;
+  const clean = lines.map(l => {
+    const p = byId(l.id);
+    const qty = Math.max(1, Number(l.qty) || 1);
+    if (!p || !isPriced(p)) allPriced = false; else sum += p.price * qty;
+    return { id: l.id, name: (p && p.name) || l.name || l.id, size: l.size || "", qty: qty };
+  });
+  const d = new Date();
+  const ref = "OM" + String(d.getDate()).padStart(2, "0") + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(Math.floor(Math.random() * 900) + 100);
+  orders.unshift({ ref: ref, at: d.getTime(), lines: clean, total: allPriced ? sum : null, src: src || "" });
+  if (orders.length > 25) orders.length = 25;
+  save("omen_orders_v1", orders);
+}
+function orderWhen(ts){
+  try { return new Date(ts).toLocaleString("en-NG", { day:"numeric", month:"short", hour:"numeric", minute:"2-digit" }); }
+  catch (e) { return new Date(ts).toLocaleDateString(); }
+}
+function reorder(i){
+  const o = orders[Number(i)];
+  if (!o) return;
+  let added = 0;
+  o.lines.forEach(l => {
+    const p = byId(l.id);
+    if (!p) return;
+    const size = l.size || (p.sizes.length === 1 ? p.sizes[0] : "");
+    if (!size) return;
+    const line = bag.find(x => x.id === l.id && x.size === size);
+    if (line) line.qty = Math.min(20, line.qty + l.qty); else bag.push({ id: l.id, size: size, qty: l.qty });
+    added++;
+  });
+  if (!added) { toast("Item is no longer available"); return; }
+  save("omen_bag_v2", bag);
+  syncCounts();
+  toast("Added to bag ✓");
+  goRoute("#/bag");
+}
+
+/* --- delivery zones --- */
+function renderDeliveryPage(keepScroll){
+  const dv = CONFIG.delivery || {};
+  if (dv.on === false) { location.hash = "#/"; return; }
+  const z = zoneById(dZone);
+  const btns = (dv.zones || []).map(x =>
+    '<button type="button" class="size-opt' + (dZone === x.id ? " on" : "") + '" data-zone="' + esc(x.id) + '" aria-pressed="' + (dZone === x.id) + '">' + esc(x.name) + '</button>'
+  ).join("");
+  const out = z
+    ? '<div class="zone-result">' +
+        '<div class="fit-lbl" style="margin-top:10px">' + esc(z.name) + '</div>' +
+        '<div class="zone-fee">' + (hasFee(z) ? esc(money(z.fee)) : "Delivery fee confirmed on WhatsApp") + '</div>' +
+        (z.eta ? '<p class="bag-note">' + esc(z.eta) + '</p>' : '') +
+        '<a class="btn wa block" href="' + esc(waLink("Hi " + CONFIG.brand + " \uD83D\uDC4B I want to order to: " + z.name + ".\nMy address: " + (bagQty() ? "\nMy bag: " + bagQty() + " item(s)" : ""))) + '" target="_blank" rel="noopener">' + IC.wa + ' Send my zone on WhatsApp</a>' +
+      '</div>'
+    : '<p class="bag-note">Tap your area above to see the delivery cost.</p>';
+  showPage(
+    '<div class="wrap page-pad">' +
+      '<nav class="crumb"><a href="#/">← Home</a><span>/</span><span>Delivery</span></nav>' +
+      '<div class="page-head"><h1>DELIVERY</h1><p class="note">Pick your area — we sort the rest on WhatsApp.</p></div>' +
+      '<div class="fit-box">' +
+        '<div class="fit-title">Where are you?</div>' +
+        '<div class="fit-row">' + btns + '</div>' +
+        out +
+      '</div>' +
+      '<p class="bag-note">' + esc(dv.note || "Delivery is arranged with you on WhatsApp once your order is confirmed.") + '</p>' +
+      '<div class="back-row"><a class="btn ghost" href="#/shop">← Shop the drops</a><a class="btn ghost" href="#/bag">Your bag</a></div>' +
+    '</div>',
+    keepScroll
+  );
+  document.title = "Delivery — " + CONFIG.brand;
+}
+
+/* --- combo sets --- */
+function comboPrice(c){
+  let sum = 0, all = true;
+  (c.items || []).forEach(id => { const p = byId(id); if (p && isPriced(p)) sum += p.price; else all = false; });
+  if (typeof c.price === "number") return esc(money(c.price));
+  return all ? esc(money(sum)) : "DM for price";
+}
+function comboMessage(c){
+  let msg = "Hi " + CONFIG.brand + " \uD83D\uDC4B I want the " + c.title + " combo:\n";
+  msg += (c.items || []).map(id => { const p = byId(id); return p ? "• " + p.name + " — " + CONFIG.site + "#/item/" + p.id : ""; }).filter(Boolean).join("\n");
+  msg += "\nSizes: \nName: \nDelivery address: ";
+  return msg;
+}
+function renderCombosPage(keepScroll){
+  const cb = CONFIG.combos || {};
+  if (cb.on === false) { location.hash = "#/"; return; }
+  const cards = (cb.list || []).map(c => {
+    const rows = (c.items || []).map(id => {
+      const p = byId(id);
+      if (!p) return "";
+      return '<a class="sr-row" href="#/item/' + p.id + '">' +
+        '<span class="thumb shot ' + p.cat + '"><span class="art">' + garmentArt(p) + '</span></span>' +
+        '<span class="sr-txt"><strong>' + esc(p.name) + '</strong><em>' + esc(catLabel(p.cat)) + ' · ' + (isPriced(p) ? esc(money(p.price)) : "DM for price") + '</em></span>' +
+        '<span class="sr-go">View →</span></a>';
+    }).join("");
+    return '<div class="rw-card combo-card">' +
+      '<div class="combo-head"><h4>' + esc(c.title) + '</h4><span class="combo-price">' + comboPrice(c) + '</span></div>' +
+      rows +
+      (c.note ? '<p class="bag-note">' + esc(c.note) + '</p>' : '') +
+      '<a class="btn wa block" href="' + esc(waLink(comboMessage(c))) + '" target="_blank" rel="noopener">' + IC.wa + ' Send this combo on WhatsApp</a>' +
+    '</div>';
+  }).join("");
+  showPage(
+    '<div class="wrap page-pad">' +
+      '<nav class="crumb"><a href="#/">← Home</a><span>/</span><span>Combo sets</span></nav>' +
+      '<div class="page-head"><h1>COMBO SETS</h1><p class="note">Full looks bundled — send the set and we confirm the bundle price.</p></div>' +
+      (cards || '<div class="page-empty"><strong>No combos yet</strong>Sets are being put together.<br><a href="#/shop">Shop the drops</a></div>') +
+      '<p class="bag-note">' + esc(cb.note || "") + '</p>' +
+      '<div class="back-row"><a class="btn ghost" href="#/shop">← Shop all</a><a class="btn ghost" href="#/fit">Style a fit</a></div>' +
+    '</div>',
+    keepScroll
+  );
+  document.title = "Combo sets — " + CONFIG.brand;
+}
+
+/* --- fit gallery / reviews --- */
+function renderReviewsPage(keepScroll){
+  const list = CONFIG.reviews || [];
+  const waRev = waLink("Hi " + CONFIG.brand + " \uD83D\uDC4B I want to share my fit for the gallery.");
+  const cards = list.map(r => {
+    const p = r.item ? byId(r.item) : null;
+    const meta = [p ? p.name : "", r.size ? "Size " + r.size : "", r.when || ""].filter(Boolean).join(" · ");
+    return '<article class="rev-card">' +
+      '<div class="rev-top"><b>' + esc(r.name || "OMEN customer") + '</b><span>' + esc(meta) + '</span></div>' +
+      '<p>' + esc(r.text || "") + '</p>' +
+      (r.photo ? '<div class="rev-photo"><img src="' + esc(r.photo) + '" alt="Fit photo from ' + esc(r.name || "a customer") + '" loading="lazy"></div>' : '') +
+    '</article>';
+  }).join("");
+  showPage(
+    '<div class="wrap page-pad">' +
+      '<nav class="crumb"><a href="#/">← Home</a><span>/</span><span>Fit gallery</span></nav>' +
+      '<div class="page-head"><h1>FIT GALLERY</h1><p class="note">Real fits from real OMEN customers.</p></div>' +
+      (cards || '<div class="page-empty"><strong>No fit photos yet</strong>Be the first — send a photo of your fit with the piece you bought and we\u2019ll post it here.<br><a href="' + esc(waRev) + '" target="_blank" rel="noopener">Send a fit photo on WhatsApp</a></div>') +
+      '<div class="rw-grid">' +
+        '<div class="rw-card"><div class="num">01</div><h4>Wear it</h4><p>Wear your OMEN piece and snap a clean photo.</p></div>' +
+        '<div class="rw-card"><div class="num">02</div><h4>Send it</h4><p>Send it on WhatsApp with your size and how the fit feels.</p></div>' +
+        '<div class="rw-card"><div class="num">03</div><h4>Get featured</h4><p>We post it here so others see how the piece fits.</p></div>' +
+      '</div>' +
+      '<a class="btn wa block" href="' + esc(waRev) + '" target="_blank" rel="noopener">' + IC.wa + ' Share your fit</a>' +
+      '<div class="back-row"><a class="btn ghost" href="#/shop">← Shop the drops</a><a class="btn ghost" href="#/size">Size guide</a></div>' +
+    '</div>',
+    keepScroll
+  );
+  document.title = "Fit gallery — " + CONFIG.brand;
+}
+
+/* --- my orders --- */
+function renderOrdersPage(keepScroll){
+  const cards = orders.map((o, i) => {
+    const rows = o.lines.map(l =>
+      '<li>' + esc(l.qty + "× " + l.name) + (l.size ? '<em> · ' + esc(l.size) + '</em>' : "") + '</li>'
+    ).join("");
+    let msg = "Hi " + CONFIG.brand + " \uD83D\uDC4B I want to ask about my order " + o.ref + ":\n" +
+      o.lines.map(l => "• " + l.qty + "× " + l.name + (l.size ? " — Size " + l.size : "")).join("\n");
+    return '<div class="ord-card">' +
+      '<div class="ord-top"><span class="ord-ref">' + esc(o.ref) + '</span><span>' + esc(orderWhen(o.at)) + '</span></div>' +
+      '<ul class="ord-lines">' + rows + '</ul>' +
+      '<div class="ord-total">' + (o.total === null || o.total === undefined ? "Price confirmed on WhatsApp" : esc(money(o.total))) + '</div>' +
+      '<div class="ord-acts">' +
+        '<button class="btn solid" type="button" data-reorder="' + i + '">Reorder</button>' +
+        '<a class="btn ghost" href="' + esc(waLink(msg)) + '" target="_blank" rel="noopener">Ask on WhatsApp</a>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+  showPage(
+    '<div class="wrap page-pad">' +
+      '<nav class="crumb"><a href="#/">← Home</a><span>/</span><span>My orders</span></nav>' +
+      '<div class="page-head"><h1>MY ORDERS</h1><p class="note">Orders started from this phone — reorder in one tap.</p></div>' +
+      (cards || '<div class="page-empty"><strong>No orders yet</strong>When you send an order to WhatsApp from this phone, it is saved here so you can reorder in one tap.<br><a href="#/shop">Browse the drops</a></div>') +
+      '<div class="back-row"><a class="btn ghost" href="#/shop">← Shop</a><a class="btn ghost" href="#/bag">Your bag</a></div>' +
+    '</div>',
+    keepScroll
+  );
+  document.title = "My orders — " + CONFIG.brand;
+}
+
 /* --- router --- */
 function syncBottomNav(r){
   const map = { shop:"#bbShop", cat:"#bbShop", item:"#bbShop", search:"#bbShop", fit:"#bbShop", swipe:"#bbShop", saved:"#bbSaved", bag:"#bbBag" };
@@ -2352,6 +2610,10 @@ function renderRoute(){
   if (r.type === "swipe") { renderSwipePage(); return; }
   if (r.type === "size") { renderSizePage(); return; }
   if (r.type === "rewards") { renderRewardsPage(); return; }
+  if (r.type === "delivery") { renderDeliveryPage(); return; }
+  if (r.type === "combos") { renderCombosPage(); return; }
+  if (r.type === "reviews") { renderReviewsPage(); return; }
+  if (r.type === "orders") { renderOrdersPage(); return; }
   if (r.type === "section") { renderSectionPage(r.id); return; }
   renderHome();
   const hs = (location.hash || "").slice(1);
