@@ -911,6 +911,8 @@ header{padding-top:env(safe-area-inset-top)}
 .cd-unit b{font-family:var(--display);font-size:clamp(19px,6vw,27px);line-height:1}
 .cd-unit span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .drop-card.go-live .drop-cd{display:none}
+.drop-acts{display:grid;gap:10px}
+.ql.wl-btn{text-align:left;width:100%}
 
 /* quick tool links */
 .quick{padding:14px 0 6px}
@@ -1026,6 +1028,66 @@ body .shot.caps{background:radial-gradient(120% 100% at 78% 0%,#33463b,#111115 7
 body .shot.jackets{background:radial-gradient(120% 100% at 78% 0%,#44353a,#111115 72%)}
 /* keep crisp text on the wet glass */
 body .card,body .ord-card,body .rev-card,body .combo-card,body .rw-card,body .addr-box,body .fit-box,body .page-empty{text-shadow:0 1px 2px rgba(0,0,0,.35)}
+
+/* ============================================================
+   v37 — THE WARDROBE: scroll turns the rail, colour column
+   swaps the piece, then the hanger pops out.
+   ============================================================ */
+.wardrobe{position:relative;height:300vh}
+.wd-stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.wd-inner{width:100%}
+.wd-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.wd-count{font-family:var(--label);font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.wd-stage{position:relative;height:min(48vh,360px);margin-top:8px;perspective:1100px;perspective-origin:50% 30%}
+.wd-track{position:absolute;inset:0;transform-style:preserve-3d}
+.wd-rail{position:absolute;left:2%;right:2%;top:20px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(244,241,234,.4) 16%,rgba(244,241,234,.4) 84%,transparent);pointer-events:none}
+.wd-rail:before,.wd-rail:after{content:"";position:absolute;top:-10px;width:3px;height:23px;border-radius:2px;background:rgba(244,241,234,.26)}
+.wd-rail:before{left:5%}
+.wd-rail:after{right:5%}
+.wd-item{position:absolute;left:50%;top:18px;width:min(54vw,208px);margin-left:calc(min(54vw,208px) / -2);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;will-change:transform,opacity}
+.wd-hook{width:100%;height:44px;flex:0 0 auto;transition:transform .5s cubic-bezier(.2,.9,.25,1.15)}
+.wd-hook svg{width:100%;height:100%}
+.wd-garment{width:100%;aspect-ratio:1/1;margin-top:-3px;border-radius:20px;overflow:hidden;position:relative;border:1px solid var(--line);background:var(--ink-2);transition:transform .5s cubic-bezier(.2,.9,.25,1.15),box-shadow .5s ease}
+.wd-garment .art,.wd-garment img{width:100%;height:100%;object-fit:cover}
+.wd-item.pop .wd-hook{transform:translateY(-15px)}
+.wd-item.pop .wd-garment{transform:translateY(-11px) scale(1.05);box-shadow:0 26px 54px rgba(0,0,0,.55)}
+.wd-colors{position:absolute;right:0;top:14%;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .35s ease,transform .35s ease;z-index:5}
+.wd-colors.on{opacity:1;transform:none;pointer-events:auto}
+.wd-sw{width:32px;height:32px;border-radius:50%;border:2px solid rgba(244,241,234,.3);box-shadow:0 6px 16px rgba(0,0,0,.45);transition:transform .2s ease,border-color .2s ease}
+.wd-sw.on{border-color:var(--bone);transform:scale(1.16)}
+.wd-info{text-align:center;margin-top:6px}
+.wd-name{font-family:var(--display);font-size:clamp(17px,4.6vw,25px);letter-spacing:.01em}
+.wd-meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted);margin-top:5px}
+@media(prefers-reduced-motion:reduce){.wd-hook,.wd-garment,.wd-colors{transition:none}}
+
+/* ============================================================
+   v39 — RAIL FOCUS · HERO SWAP · BAG FLY · TRY-ON
+   ============================================================ */
+.wd-cta{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-family:var(--label);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--ink);background:var(--bone);border:0;border-radius:999px;padding:12px 22px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.wd-cta.on{opacity:1;transform:none;pointer-events:auto}
+.wd-cta:active{transform:scale(.97)}
+.hero-right{display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero-swap{display:flex;gap:9px;justify-content:center}
+.hs-dot{width:48px;height:48px;padding:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--ink-2);opacity:.6;transition:opacity .2s ease,transform .2s ease,border-color .2s ease}
+.hs-dot svg{width:100%;height:100%;display:block}
+.hs-dot.on{opacity:1;border-color:var(--red);transform:translateY(-3px) scale(1.06);box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.hero-link.swapping svg{animation:hsSwap .45s cubic-bezier(.2,.9,.25,1)}
+@keyframes hsSwap{0%{opacity:0;transform:translateY(14px) scale(.9)}100%{opacity:1;transform:none}}
+.bagfly{position:fixed;left:50%;top:50%;z-index:9998;pointer-events:none;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:26px;background:linear-gradient(135deg,var(--pink),var(--red));display:flex;align-items:center;justify-content:center;box-shadow:0 22px 50px rgba(0,0,0,.55);animation:bagPop 1.15s cubic-bezier(.2,.9,.25,1) forwards}
+.bagfly svg{width:52px;height:52px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes bagPop{0%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:scale(1.06)}42%{transform:scale(1)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translate(var(--bx,0px),var(--by,0px)) scale(.22)}}
+.rail-back{display:inline-flex;align-items:center;gap:7px;margin:-8px 0 18px;font-family:var(--label);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--bone);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:10px 16px}
+.rail-back:active{transform:scale(.97)}
+.tryo{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;overflow:hidden}
+.tryo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.tryo .to-art{position:absolute;left:50%;top:46%;width:var(--tw,62%);transform:translate(-50%,-50%);opacity:var(--to,.62);pointer-events:none;filter:drop-shadow(0 12px 26px rgba(0,0,0,.5))}
+.tryo .to-art svg{width:100%;height:auto;display:block}
+.tryo .to-bar{position:relative;margin-top:auto;padding:18px 16px 22px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(transparent,rgba(0,0,0,.85) 40%)}
+.tryo .to-row{display:flex;align-items:center;gap:12px;font-family:var(--label);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#fff}
+.tryo .to-row span{flex:0 0 96px}
+.tryo input[type=range]{flex:1;accent-color:var(--red)}
+.tryo .to-close{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.55);color:#fff;font-size:17px;line-height:1}
+.tryo .to-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:34px;text-align:center;color:#fff;font-size:14px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -1090,6 +1152,7 @@ body .card,body .ord-card,body .rev-card,body .combo-card,body .rw-card,body .ad
             <span><b>◆</b> Order in 3 taps</span>
           </div>
         </div>
+        <div class="hero-right">
         <div class="stage">
           <div class="halo"></div>
           <div class="ring"></div>
@@ -1098,6 +1161,8 @@ body .card,body .ord-card,body .rev-card,body .combo-card,body .rw-card,body .ad
           <div class="sticker s1">NEW DROP</div>
           <div class="sticker s2">HIM &amp; HER</div>
           <div class="sticker s3">QUALITY FITS</div>
+        </div>
+        <div class="hero-swap" id="heroSwap" role="tablist" aria-label="Change the fit"></div>
         </div>
       </div>
     </div>
@@ -1114,6 +1179,28 @@ body .card,body .ord-card,body .rev-card,body .combo-card,body .rw-card,body .ad
     </div>
   </section>
 
+  <!-- THE WARDROBE (v37) — scroll turns the rail -->
+  <section class="wardrobe" id="wardrobe" aria-label="The wardrobe">
+    <div class="wd-stick">
+      <div class="wrap wd-inner">
+        <div class="wd-head">
+          <span class="kicker">The wardrobe · scroll to turn the rail</span>
+          <span class="wd-count" id="wdCount">01 / 06</span>
+        </div>
+        <div class="wd-stage" id="wdStage">
+          <div class="wd-rail" aria-hidden="true"></div>
+          <div class="wd-track" id="wdTrack"></div>
+          <div class="wd-colors" id="wdColors"></div>
+        </div>
+        <div class="wd-info">
+          <div class="wd-name" id="wdName"></div>
+          <div class="wd-meta" id="wdMeta"></div>
+          <button class="wd-cta" id="wdCta" type="button">View the piece →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- NEXT DROP COUNTDOWN -->
   <section class="drop" id="dropSec" aria-label="Next drop">
     <div class="wrap">
@@ -1127,7 +1214,10 @@ body .card,body .ord-card,body .rev-card,body .combo-card,body .rw-card,body .ad
           <div class="cd-unit"><b id="cdM">00</b><span>min</span></div>
           <div class="cd-unit"><b id="cdS">00</b><span>sec</span></div>
         </div>
-        <a class="btn wa" id="dropNotify" href="#">Notify me on WhatsApp</a>
+        <div class="drop-acts">
+          <a class="btn wa" id="dropNotify" href="#">Notify me on WhatsApp</a>
+          <button class="btn ghost" type="button" id="dropWait" onclick="openSheet('waitlist')">Join the waiting list</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1139,6 +1229,7 @@ body .card,body .ord-card,body .rev-card,body .combo-card,body .rw-card,body .ad
         <a class="ql glass" href="#/fit"><b>STYLE A FIT</b><span>Pick pieces, build a full fit, send it in one message →</span></a>
         <a class="ql glass" href="#/swipe"><b>SWIPE THE DROPS</b><span>Left to skip · right to save · tap to open →</span></a>
         <a class="ql glass" href="#/combos"><b>COMBO SETS</b><span>Full looks bundled — send the set on WhatsApp →</span></a>
+        <button class="ql glass wl-btn" type="button" onclick="openSheet('waitlist')"><b>WAITING LIST</b><span>Not ready to buy? Leave your number and we'll ping you when the drop lands →</span></button>
       </div>
     </div>
   </section>
@@ -1620,6 +1711,7 @@ function addToBag(id, size, qty){
   save("omen_bag_v2", bag);
   syncCounts();
   toast("Added to bag ✓");
+  if (typeof bagFly === "function") bagFly();
 }
 function refreshBagView(){
   if (overlay.classList.contains("open") && sheet.dataset.view === "bag") { renderSheet(); return; }
@@ -1788,6 +1880,7 @@ function renderSheet(){
   if (view === "product") renderProductSheet();
   if (view === "pay") renderPaySheet();
   if (view === "install") renderInstallSheet();
+  if (view === "waitlist") renderWaitlistSheet();
 }
 
 function payOrderLines(){
@@ -2135,6 +2228,8 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.closest("[data-pshare]")) { shareItem(); return; }
+  if (t.closest("[data-ptry]")) { openTryOn(pageState.id); return; }
+  if (t.closest("[data-rail]")) { goRail(); return; }
 
   // bag controls
   const bq = t.closest("[data-bq]");
@@ -2272,6 +2367,7 @@ function renderHome(keepScroll){
   renderRecent();
   tickDrop();
   observeReveals();
+  if (typeof wdUpdate === "function") wdUpdate();
 }
 
 /* --- section pages (vibe / how / faq / about) --- */
@@ -2420,6 +2516,7 @@ function renderItemPage(id, keepScroll){
   showPage(
     '<div class="wrap page-pad">' +
       '<nav class="crumb"><a href="#/shop">← Shop</a><span>/</span><a href="#/cat/' + p.cat + '">' + esc(catLabel(p.cat)) + '</a><span>/</span><span>' + esc(p.name) + '</span></nav>' +
+      (WD_IDS.indexOf(p.id) >= 0 ? '<button class="rail-back" type="button" data-rail>↑ Back to the rail</button>' : '') +
       '<div class="item-grid">' +
         '<div class="shot item-shot ' + p.cat + '">' + shotInner(p, true) + '</div>' +
         '<div class="item-info">' +
@@ -2439,6 +2536,7 @@ function renderItemPage(id, keepScroll){
             '<div class="mini-row">' +
               '<button class="btn ghost ' + (isFav ? "on" : "") + '" data-pfav>' + (isFav ? "♥ Saved" : "♡ Save") + '</button>' +
               '<button class="btn ghost" data-pshare>Share</button>' +
+              '<button class="btn ghost" data-ptry>Try it on</button>' +
             '</div>' +
           '</div>' +
           '<div class="pm-note">' + IC.check + '<span>Price and delivery are confirmed with you on WhatsApp. Payment is by bank transfer — details show when you tap Pay in your bag.</span></div>' +
@@ -2853,6 +2951,8 @@ function tickDrop(){
   if (noteEl) noteEl.textContent = d.note || "";
   const notify = $("#dropNotify");
   if (notify) notify.href = waLink("Hi " + CONFIG.brand + " 👋 please notify me when the " + (d.title || "next drop") + " is live.");
+  const wbtn = $("#dropWait");
+  if (wbtn) wbtn.textContent = (typeof waitlistJoined === "function" && waitlistJoined()) ? "You're on the waiting list ✓" : "Join the waiting list";
   const when = new Date(d.at || "").getTime();
   const cd = $("#dropCd");
   if (!when || isNaN(when)) { if (cd) cd.hidden = true; return; }
@@ -3041,6 +3141,315 @@ function renderSwipePage(){
   );
   document.title = "Swipe the drops — " + CONFIG.brand;
   renderSwipeDeck();
+}
+
+
+/* ============================================================
+   v37 — THE WARDROBE: scroll turns the rail, the colour column
+   swaps the piece, then the hanger pops out.
+   Real photos: set CONFIG.products[].img (on-model shots work best).
+   ============================================================ */
+const WD_IDS = ["tee-oversized", "hoodie", "jacket", "jorts", "tee-classic", "crop-female"];
+const WD_SWATCHES = [
+  { hex: "#eae4d7", label: "Bone" },
+  { hex: "#2a2c33", label: "Black" },
+  { hex: "#8e1f26", label: "Red" },
+  { hex: "#e8a0b4", label: "Pink" },
+  { hex: "#3f5470", label: "Slate" }
+];
+const WD_HANGER = '<svg viewBox="0 0 100 60" fill="none" stroke="rgba(244,241,234,.6)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 4c4.4 0 6.8 2.5 6.8 5.8 0 2.5-1.7 4.1-4.1 4.7-2.7.7-3.7 1.9-3.7 3.7v3.4"/><path d="M50 21.6 94 52H6Z"/></svg>';
+var wdColorPick = load("omen_wd_color_v1", {});   // { productId: swatch index }
+var wdItems = [], wdIdx = 0, wdRaf = 0;   // var so an early renderRoute() call cannot hit TDZ
+
+function wdLuminance(hex){
+  const h = String(hex || "").replace("#", "");
+  if (h.length < 6) return 0.8;
+  const r = parseInt(h.slice(0,2),16)/255, g = parseInt(h.slice(2,4),16)/255, b = parseInt(h.slice(4,6),16)/255;
+  return 0.2126*r + 0.7152*g + 0.0722*b;
+}
+function wdArtFor(p){
+  const i = wdColorPick[p.id];
+  const sw = (i == null) ? null : WD_SWATCHES[i];
+  const q = sw ? Object.assign({}, p, { color: sw.hex, dark: wdLuminance(sw.hex) < 0.42 }) : p;
+  return garmentArt(q);
+}
+function wdShotHTML(p){
+  if (p.img) return '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy">';
+  return '<span class="art">' + wdArtFor(p) + '</span>';
+}
+function wdPaintSwatches(){
+  const p = (wdItems || [])[wdIdx];
+  if (!p) return;
+  const cur = wdColorPick[p.id];
+  $$("#wdColors .wd-sw").forEach((b, i) => {
+    const on = cur != null ? i === cur : WD_SWATCHES[i].hex.toLowerCase() === String(p.color || "").toLowerCase();
+    b.classList.toggle("on", on);
+  });
+}
+function wdInfo(){
+  const p = (wdItems || [])[wdIdx];
+  if (!p) return;
+  const name = $("#wdName"), meta = $("#wdMeta"), count = $("#wdCount");
+  if (name) name.textContent = p.name;
+  if (meta) meta.innerHTML = esc(catLabel(p.cat)) + " · " + (p.price == null ? "DM for price" : esc(money(p.price)));
+  if (count) count.textContent = String(wdIdx + 1).padStart(2, "0") + " / " + String(wdItems.length).padStart(2, "0");
+}
+function wdUpdate(){
+  const sec = $("#wardrobe"), stage = $("#wdStage"), track = $("#wdTrack"), col = $("#wdColors");
+  if (!sec || !stage || !track || !col || !wdItems || !wdItems.length) return;
+  if (HOME_MAIN && HOME_MAIN.hidden) return;
+  const vh = window.innerHeight || 800;
+  const span = Math.max(1, sec.offsetHeight - vh);
+  const prog = Math.max(0, Math.min(1, -sec.getBoundingClientRect().top / span));
+  const N = wdItems.length;
+  const TURN = 0.62;                                    // 0 -> TURN: the rail turns
+  const pos = Math.min(1, prog / TURN) * (N - 1);
+  const showCol = prog >= TURN;                         // colour column slides in
+  const popped = prog >= 0.84;                          // hanger pops out
+  const spacing = Math.min(stage.clientWidth * 0.6, 236);
+  const els = track.children;
+  for (let i = 0; i < els.length; i++){
+    const d = i - pos, ad = Math.abs(d), el = els[i];
+    const x = d * spacing;
+    const ry = Math.max(-62, Math.min(62, -d * 34));
+    const sc = Math.max(0.56, 1.18 - ad * 0.24);   // v39: the centred piece grows, the rest recede
+    el.style.transform = "translateX(" + x.toFixed(1) + "px) translateZ(" + (-ad * 110).toFixed(1) + "px) rotateY(" + ry.toFixed(1) + "deg) scale(" + sc.toFixed(3) + ")";
+    el.style.opacity = Math.max(0, 1 - ad * 0.62).toFixed(2);
+    el.style.pointerEvents = ad > 0.55 ? "none" : "";
+    el.classList.toggle("pop", popped && Math.round(pos) === i);
+  }
+  col.classList.toggle("on", showCol);
+  const cta = $("#wdCta");
+  if (cta) cta.classList.toggle("on", prog >= 0.15);
+  const idx = Math.round(pos);
+  if (idx !== wdIdx || !$("#wdName").textContent){ wdIdx = idx; wdInfo(); wdPaintSwatches(); }
+}
+function wdOnScroll(){
+  if (wdRaf) return;
+  wdRaf = requestAnimationFrame(function(){ wdRaf = 0; wdUpdate(); });
+}
+function buildWardrobe(){
+  const track = $("#wdTrack"), col = $("#wdColors");
+  if (!track || !col) return;
+  wdItems = WD_IDS.map(byId).filter(Boolean);
+  track.innerHTML = wdItems.map(function(p){
+    return '<a class="wd-item" href="#/item/' + p.id + '" aria-label="' + esc(p.name) + '">' +
+      '<span class="wd-hook">' + WD_HANGER + '</span>' +
+      '<span class="wd-garment" data-wd-g="' + p.id + '">' + wdShotHTML(p) + '</span>' +
+    '</a>';
+  }).join("");
+  col.innerHTML = WD_SWATCHES.map(function(s, i){
+    return '<button type="button" class="wd-sw" data-sw="' + i + '" aria-label="' + s.label + '" title="' + s.label + '" style="background:' + s.hex + '"></button>';
+  }).join("");
+  col.addEventListener("click", function(e){
+    const b = e.target.closest("[data-sw]");
+    if (!b) return;
+    const p = wdItems[wdIdx];
+    if (!p) return;
+    wdColorPick[p.id] = Number(b.dataset.sw);
+    save("omen_wd_color_v1", wdColorPick);
+    const g = document.querySelector('[data-wd-g="' + p.id + '"]');
+    if (g) g.innerHTML = wdShotHTML(p);
+    wdPaintSwatches();
+  });
+  const ctaBtn = $("#wdCta");
+  if (ctaBtn) ctaBtn.addEventListener("click", function(){
+    const p = wdItems[wdIdx];
+    if (p) location.hash = "#/item/" + p.id;
+  });
+  wdIdx = 0;
+  wdInfo();
+  wdPaintSwatches();
+  wdUpdate();
+  window.addEventListener("scroll", wdOnScroll, { passive: true });
+  window.addEventListener("resize", wdOnScroll);
+}
+buildWardrobe();
+
+/* ============================================================
+   v38 — THE WAITING LIST
+   Name + WhatsApp number -> saved on this phone and sent to
+   the store's WhatsApp so they know who to ping on drop day.
+   ============================================================ */
+var waitlist = load("omen_waitlist_v1", []);   // [{ name, phone, want, size, drop, when }]
+
+function waitlistJoined(){ return (waitlist || []).length > 0; }
+function waitlistLast(){ const a = waitlist || []; return a.length ? a[a.length - 1] : null; }
+
+function waitlistWantOptions(sel){
+  const d = CONFIG.drop || {};
+  let out = '<option value="__drop"' + (sel === "__drop" ? " selected" : "") + '>' + esc((d.title || "The next drop") + " — tell me when it lands") + '</option>';
+  CONFIG.products.forEach(function(p){
+    out += '<option value="' + esc(p.id) + '"' + (sel === p.id ? " selected" : "") + '>' + esc(p.name) + '</option>';
+  });
+  return out;
+}
+function waitlistSizeOptions(sel){
+  var out = '<option value="">Any size</option>';
+  (CONFIG.sizeGuide || []).forEach(function(row){
+    out += '<option value="' + esc(row[0]) + '"' + (sel === row[0] ? " selected" : "") + '>' + esc(row[0]) + '</option>';
+  });
+  return out;
+}
+function waitlistMsg(e){
+  let m = "Hi " + CONFIG.brand + " 👋 I want to join the waiting list.\n";
+  m += "Name: " + e.name + "\n";
+  m += "WhatsApp: " + e.phone + "\n";
+  m += "Waiting for: " + e.want + "\n";
+  if (e.size) m += "Size: " + e.size + "\n";
+  m += "From: " + CONFIG.site;
+  return m;
+}
+function renderWaitlistSheet(){
+  const d = CONFIG.drop || {};
+  const last = waitlistLast();
+  const joined = waitlistJoined();
+  sheet.className = "sheet modal";
+  sheet.innerHTML =
+    sheetHead("THE WAITING LIST", "Be first when the next drop lands") +
+    '<div class="sheet-body">' +
+      (joined
+        ? '<div class="pm-note" style="margin-bottom:12px">' + IC.check + '<span>You are on the list — <b>' + esc(last.name) + '</b>, waiting for <b>' + esc(last.want) + '</b>. We will message you on WhatsApp when it goes live.</span></div>'
+        : '') +
+      '<div class="addr-box">' +
+        '<label for="wlName">Your name</label><input id="wlName" type="text" autocomplete="name" placeholder="Full name" value="' + esc(last ? last.name : (deliver.name || "")) + '" data-autofocus>' +
+        '<label for="wlPhone">WhatsApp number</label><input id="wlPhone" type="tel" autocomplete="tel" placeholder="08…" value="' + esc(last ? last.phone : (deliver.phone || "")) + '">' +
+        '<label for="wlWant">What are you waiting for?</label><select id="wlWant">' + waitlistWantOptions(last ? last.want : "") + '</select>' +
+        '<label for="wlSize">Size (optional)</label><select id="wlSize">' + waitlistSizeOptions(last ? last.size : "") + '</select>' +
+      '</div>' +
+      '<button class="btn solid block" type="button" style="margin-top:14px" onclick="waitlistJoin()">' + (joined ? "Update my place on the list" : "Join the waiting list") + '</button>' +
+      '<p class="bag-note">Your number is only used to tell you the drop is live. Tapping the button opens WhatsApp with your entry ready to send.</p>' +
+    '</div>';
+}
+function waitlistJoin(){
+  const g = function(id){ const el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; };
+  const name = g("wlName"), phone = g("wlPhone"), wantId = g("wlWant"), size = g("wlSize");
+  if (name.length < 2){ toast("Add your name"); return; }
+  if (phone.replace(/\D/g, "").length < 10){ toast("Add a valid WhatsApp number"); return; }
+  const d = CONFIG.drop || {};
+  const p = byId(wantId);
+  const want = wantId === "__drop" ? (d.title || "The next drop") : (p ? p.name : wantId);
+  const key = phone.replace(/\D/g, "");
+  const entry = { name: name, phone: phone, want: want, size: size, drop: d.title || "", when: Date.now() };
+  waitlist = (waitlist || []).filter(function(e){ return String(e.phone || "").replace(/\D/g, "") !== key; });
+  waitlist.push(entry);
+  save("omen_waitlist_v1", waitlist);
+  window.open(waLink(waitlistMsg(entry)), "_blank");
+  renderWaitlistSheet();
+  if (typeof tickDrop === "function") tickDrop();
+  toast("You're on the waiting list ✓");
+}
+
+/* ============================================================
+   v39 — HERO SWAP · BAG FLY · BACK TO RAIL · TRY-ON
+   ============================================================ */
+
+/* --- hero outfit swap (the model changes as you pick) --- */
+const HERO_SWAP_IDS = ["tee-classic", "hoodie", "jacket", "crop-female"];
+function heroPick(id){
+  const art = $("#heroArt"), p = byId(id);
+  if (!art || !p) return;
+  const base = byId("tee-classic");
+  const use = (id === "tee-classic" && base) ? Object.assign({}, base, { color: "#f8f4ea" }) : p;
+  art.innerHTML = garmentArt(Object.assign({}, use, { id: "hero-art-" + id }));
+  art.setAttribute("href", "#/item/" + id);
+  art.setAttribute("aria-label", "Tap to open " + p.name);
+  art.classList.remove("swapping");
+  void art.offsetWidth;
+  art.classList.add("swapping");
+  $$("#heroSwap .hs-dot").forEach(function(b){ b.classList.toggle("on", b.dataset.hs === id); });
+}
+function buildHeroSwap(){
+  const box = $("#heroSwap"), art = $("#heroArt");
+  if (!box || !art) return;
+  const list = HERO_SWAP_IDS.map(byId).filter(Boolean);
+  box.innerHTML = list.map(function(p, i){
+    return '<button type="button" class="hs-dot' + (i === 0 ? " on" : "") + '" data-hs="' + esc(p.id) + '" aria-label="' + esc(p.name) + '" title="' + esc(p.name) + '">' + garmentArt(p) + '</button>';
+  }).join("");
+  box.addEventListener("click", function(e){
+    const b = e.target.closest("[data-hs]");
+    if (b) heroPick(b.dataset.hs);
+  });
+  box.addEventListener("mouseover", function(e){
+    const b = e.target.closest("[data-hs]");
+    if (b && !b.classList.contains("on")) heroPick(b.dataset.hs);
+  });
+}
+buildHeroSwap();
+
+/* --- the bag flies up to the bag icon when something is added --- */
+function bagFly(){
+  const target = $("#btnBag");
+  if (!target) return;
+  const r = target.getBoundingClientRect();
+  const el = document.createElement("div");
+  el.className = "bagfly";
+  el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+  el.style.setProperty("--bx", ((r.left + r.width / 2) - window.innerWidth / 2).toFixed(0) + "px");
+  el.style.setProperty("--by", ((r.top + r.height / 2) - window.innerHeight / 2).toFixed(0) + "px");
+  document.body.appendChild(el);
+  setTimeout(function(){ el.remove(); }, 1250);
+}
+
+/* --- back to the rail from a product page --- */
+function goRail(){
+  closeTryOn();
+  const go = function(){
+    const s = $("#wardrobe");
+    if (s) s.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (typeof wdUpdate === "function") wdUpdate();
+  };
+  if (location.hash === "#/" || location.hash === "" || location.hash === "#") { go(); return; }
+  location.hash = "#/";
+  setTimeout(go, 280);
+}
+
+/* --- try it on: camera preview with the piece laid over you --- */
+var tryStream = null;
+function closeTryOn(){
+  const o = document.querySelector(".tryo");
+  if (o) o.remove();
+  if (tryStream) { try { tryStream.getTracks().forEach(function(t){ t.stop(); }); } catch (err) {} tryStream = null; }
+  document.body.style.overflow = "";
+}
+function openTryOn(id){
+  const p = byId(id);
+  if (!p) return;
+  closeTryOn();
+  const o = document.createElement("div");
+  o.className = "tryo";
+  o.innerHTML =
+    '<video playsinline autoplay muted></video>' +
+    '<div class="to-art">' + garmentArt(p) + '</div>' +
+    '<div class="to-msg">Opening the camera…</div>' +
+    '<button class="to-close" type="button" aria-label="Close try-on">✕</button>' +
+    '<div class="to-bar">' +
+      '<div class="to-row"><span>Size</span><input type="range" min="30" max="98" value="62" data-to-size aria-label="Size of the piece"></div>' +
+      '<div class="to-row"><span>See-through</span><input type="range" min="20" max="100" value="62" data-to-op aria-label="How solid the piece looks"></div>' +
+      '<div class="to-row" style="opacity:.72;font-size:10px;letter-spacing:.06em">' + esc(p.name) + ' laid over your camera — step back so your shoulders fit.</div>' +
+    '</div>';
+  document.body.appendChild(o);
+  document.body.style.overflow = "hidden";
+  const art = o.querySelector(".to-art");
+  const fail = function(msg){
+    const m = o.querySelector(".to-msg");
+    if (m) m.textContent = msg;
+  };
+  o.querySelector(".to-close").addEventListener("click", closeTryOn);
+  o.querySelector("[data-to-size]").addEventListener("input", function(e){ art.style.setProperty("--tw", e.target.value + "%"); });
+  o.querySelector("[data-to-op]").addEventListener("input", function(e){ art.style.setProperty("--to", (e.target.value / 100).toFixed(2)); });
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { fail("This browser can’t open the camera here. Open the site on your phone."); return; }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false }).then(function(st){
+    tryStream = st;
+    const v = o.querySelector("video");
+    v.srcObject = st;
+    const m = o.querySelector(".to-msg");
+    if (m) m.remove();
+    const play = v.play();
+    if (play && play.catch) play.catch(function(){});
+  }).catch(function(){
+    fail("Camera permission was blocked. Allow the camera for this site in your browser, then tap Try it on again.");
+  });
 }
 
 /* structured data for Google / social previews */
