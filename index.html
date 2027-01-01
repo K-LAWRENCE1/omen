@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="OMEN">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1637,6 +1638,101 @@ body header,body .bottombar{
   border-color:rgba(255,255,255,.9);
 }
 
+
+
+/* ================= v75: the moving rainbow on buttons + chips too ================= */
+body .chip,body .size-opt,body .qty,body .btn.ghost,body .crumb,body .sr-row,
+body .hero-points span,body .ic,body .fav,body .rail-back,body .sheet-head{
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.97) 0,rgba(255,255,255,.5) 6%,rgba(255,255,255,0) 34%),
+    radial-gradient(52% 46% at 26% 12%,rgba(255,255,255,.99) 0,rgba(255,255,255,.5) 60%,rgba(255,255,255,0) 100%),
+    radial-gradient(circle at 82% 24%,rgba(255,255,255,.95) 0 2px,rgba(255,255,255,0) 7px),
+    linear-gradient(118deg,rgba(255,150,205,.36) 0,rgba(150,205,255,.32) 34%,rgba(170,255,225,.26) 60%,rgba(255,240,165,.36) 100%),
+    linear-gradient(105deg,rgba(255,255,255,0) 44%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 56%),
+    linear-gradient(155deg,rgba(255,255,255,.5),rgba(255,255,255,.14) 55%,rgba(255,255,255,.4));
+  background-size:100% 100%,100% 100%,100% 100%,100% 100%,300% 100%,100% 100%;
+  background-repeat:no-repeat;
+  background-position:0 0,0 0,0 0,0 0,-130% 0,0 0;
+  animation:glassSweepSmall 6s linear infinite;
+}
+@keyframes glassSweepSmall{
+  0%{background-position:0 0,0 0,0 0,0 0,-130% 0,0 0}
+  55%{background-position:0 0,0 0,0 0,0 0,230% 0,0 0}
+  100%{background-position:0 0,0 0,0 0,0 0,230% 0,0 0}
+}
+body .btn.solid,body .btn.wa,body .rail-back,body .sheet-head{
+  background-image:
+    radial-gradient(130% 160% at 20% -30%,rgba(255,255,255,.6),rgba(255,255,255,.12) 42%,rgba(255,255,255,0) 74%),
+    linear-gradient(118deg,rgba(255,140,205,.32),rgba(120,190,255,.32) 34%,rgba(140,255,215,.26) 60%,rgba(255,236,150,.32)),
+    linear-gradient(105deg,rgba(255,255,255,0) 44%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 56%),
+    linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.28));
+  background-size:100% 100%,100% 100%,300% 100%,100% 100%;
+  background-position:0 0,0 0,-130% 0,0 0;
+  background-repeat:no-repeat;
+  animation:glassSweepBtn 6s linear infinite;
+}
+@keyframes glassSweepBtn{
+  0%{background-position:0 0,0 0,-130% 0,0 0}
+  55%{background-position:0 0,0 0,230% 0,0 0}
+  100%{background-position:0 0,0 0,230% 0,0 0}
+}
+body header,body .bottombar{
+  background-image:
+    radial-gradient(120% 200% at 14% -40%,rgba(255,255,255,.95),rgba(255,255,255,.3) 46%,rgba(255,255,255,0) 78%),
+    linear-gradient(118deg,rgba(255,168,212,.22),rgba(160,212,255,.22) 32%,rgba(172,255,226,.18) 58%,rgba(255,242,176,.22)),
+    linear-gradient(105deg,rgba(255,255,255,0) 44%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 56%),
+    linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.46));
+  background-size:100% 100%,100% 100%,300% 100%,100% 100%;
+  background-repeat:no-repeat;
+  background-position:0 0,0 0,-130% 0,0 0;
+  animation:glassSweepBtn 6s linear infinite;
+}
+@media(prefers-reduced-motion:reduce){
+  body .chip,body .size-opt,body .qty,body .btn.ghost,body .crumb,body .sr-row,
+  body .hero-points span,body .ic,body .fav,body .rail-back,body .sheet-head,
+  body .btn.solid,body .btn.wa,body header,body .bottombar{animation:none}
+}
+
+/* ================= v75: the moving sheen on the small glass pieces too ================= */
+body .chip,body .size-opt,body .qty,body .btn.ghost,body .crumb,body .sr-row,
+body .hero-points span,body .ic,body .fav{
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.97) 0,rgba(255,255,255,.5) 6%,rgba(255,255,255,0) 34%),
+    radial-gradient(52% 46% at 26% 12%,rgba(255,255,255,.99) 0,rgba(255,255,255,.5) 60%,rgba(255,255,255,0) 100%),
+    radial-gradient(circle at 82% 24%,rgba(255,255,255,.95) 0 2px,rgba(255,255,255,0) 7px),
+    linear-gradient(118deg,rgba(255,150,205,.36) 0,rgba(150,205,255,.32) 34%,rgba(170,255,225,.26) 60%,rgba(255,240,165,.36) 100%),
+    linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 58%),
+    linear-gradient(155deg,rgba(255,255,255,.5),rgba(255,255,255,.14) 55%,rgba(255,255,255,.4));
+  background-size:100% 100%,100% 100%,100% 100%,100% 100%,300% 300%,100% 100%;
+  background-position:0 0,0 0,0 0,0 0,-130% 0,0 0;
+  background-repeat:no-repeat;
+  animation:glassSweepPill 6.5s linear infinite;
+}
+@keyframes glassSweepPill{
+  0%{background-position:0 0,0 0,0 0,0 0,-130% 0,0 0}
+  60%{background-position:0 0,0 0,0 0,0 0,230% 0,0 0}
+  100%{background-position:0 0,0 0,0 0,0 0,230% 0,0 0}
+}
+body .btn.solid,body .btn.wa{
+  background-image:
+    radial-gradient(130% 160% at 20% -30%,rgba(255,255,255,.6),rgba(255,255,255,.12) 42%,rgba(255,255,255,0) 74%),
+    linear-gradient(118deg,rgba(255,140,205,.32),rgba(120,190,255,.32) 34%,rgba(140,255,215,.26) 60%,rgba(255,236,150,.32)),
+    linear-gradient(105deg,rgba(255,255,255,0) 44%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 56%),
+    linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.24));
+  background-size:100% 100%,100% 100%,300% 300%,100% 100%;
+  background-position:0 0,0 0,-130% 0,0 0;
+  background-repeat:no-repeat;
+  animation:glassSweepBtn 6s linear infinite;
+}
+@keyframes glassSweepBtn{
+  0%{background-position:0 0,0 0,-130% 0,0 0}
+  60%{background-position:0 0,0 0,230% 0,0 0}
+  100%{background-position:0 0,0 0,230% 0,0 0}
+}
+@media(prefers-reduced-motion:reduce){
+  body .chip,body .size-opt,body .qty,body .btn.ghost,body .crumb,body .sr-row,
+  body .hero-points span,body .ic,body .fav,body .btn.solid,body .btn.wa{animation:none}
+}
 </style>
 </head>
 <body>
@@ -4223,9 +4319,33 @@ buildHeroSwap();
 function bagFly(id){
   if (window.__bagBusy) return;
   window.__bagBusy = true;
+  const prod = id ? byId(id) : null;
+
+  /* v75 — if the 3D bag is already warmed up, reuse it straight away */
+  if (window.__bagKit && window.__bagBox){
+    const box = window.__bagBox;
+    const prev = box.querySelector(".bf-item");
+    if (prev) prev.remove();
+    if (prod) {
+      const it = document.createElement("div");
+      it.className = "bf-item";
+      it.innerHTML = '<span class="art">' + wdArtFor(prod) + '</span>';
+      box.insertBefore(it, box.firstChild);
+    }
+    box.style.visibility = "visible";
+    const done = function(){
+      window.__bagBusy = false;
+      box.style.visibility = "hidden";
+      const it = box.querySelector(".bf-item");
+      if (it) it.remove();
+    };
+    try { runBag3D(window.__bagKit.THREE, box.querySelector("canvas"), box, done); }
+    catch (err) { done(); bagFlyPhoto(); }
+    return;
+  }
+
   const box = document.createElement("div");
   box.className = "bag3d";
-  const prod = id ? byId(id) : null;
   if (prod) box.innerHTML = '<div class="bf-item"><span class="art">' + wdArtFor(prod) + '</span></div>';
   const cv = document.createElement("canvas");
   box.appendChild(cv);
@@ -4236,9 +4356,23 @@ function bagFly(id){
     .catch(function(){ done(); bagFlyPhoto(); });
 }
 
-function runBag3D(THREE, cv, box, done){
+function runBag3D(THREE, cv, box, done, warm){
   const W = window.innerWidth, H = window.innerHeight;
-  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  var K = window.__bagKit, reuse = !!(K && K.THREE === THREE);
+  if (reuse) {
+    var renderer = K.renderer, scene = K.scene, camera = K.camera, bag = K.bag, handles = K.handles, floor = K.floor;
+    try { if (cv && cv.parentNode) cv.parentNode.removeChild(cv); } catch (e) {}
+    box.appendChild(renderer.domElement);
+    if (K.W !== W || K.H !== H) {
+      renderer.setSize(W, H, false);
+      camera.aspect = W / H;
+      camera.position.set(CAMX, 0.52 + CAMY, CAMZ);
+      camera.lookAt(CAMX, 0.02 + CAMY, 0);
+      camera.updateProjectionMatrix();
+      K.W = W; K.H = H;
+    }
+  } else {
+  var renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(W, H, false);
   renderer.setClearColor(0x000000, 0);
@@ -4248,75 +4382,75 @@ function runBag3D(THREE, cv, box, done){
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, W / H, 0.1, 80);
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(32, W / H, 0.1, 80);
   /* the bag sits low in the bottom-right corner */
-  const CAMZ = 7.55;
-  const halfH = CAMZ * Math.tan(16 * Math.PI / 180);
-  const halfW = halfH * (W / H);
-  const CAMX = -0.34 * halfW, CAMY = 0.50;
+  var CAMZ = 7.55;
+  var halfH = CAMZ * Math.tan(16 * Math.PI / 180);
+  var halfW = halfH * (W / H);
+  var CAMX = -0.34 * halfW, CAMY = 0.50;
   camera.position.set(CAMX, 0.52 + CAMY, CAMZ);
   camera.lookAt(CAMX, 0.02 + CAMY, 0);
 
   /* soft studio environment so the chrome logo and paper pick up real light */
-  const ec = document.createElement("canvas");
+  var ec = document.createElement("canvas");
   ec.width = 64; ec.height = 128;
-  const eg = ec.getContext("2d");
-  const egr = eg.createLinearGradient(0, 0, 0, 128);
+  var eg = ec.getContext("2d");
+  var egr = eg.createLinearGradient(0, 0, 0, 128);
   egr.addColorStop(0, "#ffffff");
   egr.addColorStop(0.42, "#d7d9df");
   egr.addColorStop(0.56, "#6c6f78");
   egr.addColorStop(1, "#15161a");
   eg.fillStyle = egr; eg.fillRect(0, 0, 64, 128);
-  const envTex = new THREE.CanvasTexture(ec);
+  var envTex = new THREE.CanvasTexture(ec);
   envTex.mapping = THREE.EquirectangularReflectionMapping;
   envTex.colorSpace = THREE.SRGBColorSpace;
   scene.environment = envTex;
 
   /* paper texture */
-  const pc = document.createElement("canvas");
+  var pc = document.createElement("canvas");
   pc.width = 256; pc.height = 256;
-  const pg = pc.getContext("2d");
+  var pg = pc.getContext("2d");
   pg.fillStyle = "#f8f5ee"; pg.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 3200; i++) {
+  for (var i = 0; i < 3200; i++) {
     pg.fillStyle = "rgba(" + (150 + Math.random() * 70 | 0) + "," + (145 + Math.random() * 60 | 0) + "," + (128 + Math.random() * 60 | 0) + ",0.10)";
     pg.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 2, 1);
   }
-  const pr = pg.createRadialGradient(84, 62, 18, 128, 128, 200);
+  var pr = pg.createRadialGradient(84, 62, 18, 128, 128, 200);
   pr.addColorStop(0, "rgba(255,255,255,.45)");
   pr.addColorStop(1, "rgba(176,168,148,.30)");
   pg.fillStyle = pr; pg.fillRect(0, 0, 256, 256);
-  const paperTex = new THREE.CanvasTexture(pc);
+  var paperTex = new THREE.CanvasTexture(pc);
   paperTex.colorSpace = THREE.SRGBColorSpace;
   paperTex.anisotropy = 4;
 
-  const BW = 1.0, BH = 1.24, BD = 0.44, BASE_Y = -0.5;
-  const bc = document.createElement("canvas");
+  var BW = 1.0, BH = 1.24, BD = 0.44, BASE_Y = -0.5;
+  var bc = document.createElement("canvas");
   bc.width = 128; bc.height = 128;
-  const bx = bc.getContext("2d");
-  const bd = bx.createImageData(128, 128);
-  for (let i = 0; i < bd.data.length; i += 4) {
-    const v = 128 + (Math.random() * 52 - 26) | 0;
+  var bx = bc.getContext("2d");
+  var bd = bx.createImageData(128, 128);
+  for (var i = 0; i < bd.data.length; i += 4) {
+    var v = 128 + (Math.random() * 52 - 26) | 0;
     bd.data[i] = v; bd.data[i + 1] = v; bd.data[i + 2] = v; bd.data[i + 3] = 255;
   }
   bx.putImageData(bd, 0, 0);
-  const bumpTex = new THREE.CanvasTexture(bc);
+  var bumpTex = new THREE.CanvasTexture(bc);
   bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
   bumpTex.repeat.set(4, 4);
-  const outerMat = new THREE.MeshStandardMaterial({ map: paperTex, bumpMap: bumpTex, bumpScale: 0.016, roughness: 0.96, metalness: 0.0 });
-  const innerMat = new THREE.MeshStandardMaterial({ color: 0xcfc9ba, roughness: 1.0, metalness: 0.0, side: THREE.BackSide });
-  const ropeMat = new THREE.MeshStandardMaterial({ color: 0x24242a, roughness: 0.72, metalness: 0.05 });
-  const holeMat = new THREE.MeshStandardMaterial({ color: 0x17171a, roughness: 0.9 });
+  var outerMat = new THREE.MeshStandardMaterial({ map: paperTex, bumpMap: bumpTex, bumpScale: 0.016, roughness: 0.96, metalness: 0.0 });
+  var innerMat = new THREE.MeshStandardMaterial({ color: 0xcfc9ba, roughness: 1.0, metalness: 0.0, side: THREE.BackSide });
+  var ropeMat = new THREE.MeshStandardMaterial({ color: 0x24242a, roughness: 0.72, metalness: 0.05 });
+  var holeMat = new THREE.MeshStandardMaterial({ color: 0x17171a, roughness: 0.9 });
 
-  const bag = new THREE.Group();
+  var bag = new THREE.Group();
   scene.add(bag);
 
   function wall(geo, x, y, z, ry) {
-    const m = new THREE.Mesh(geo, outerMat);
-    m.position.set(x, y, z); m.rotation.y = ry || 0;
+    var m = new THREE.Mesh(geo, outerMat);
     m.castShadow = true; m.receiveShadow = true;
+    m.position.set(x, y, z); m.rotation.y = ry || 0;
     bag.add(m);
-    const i = new THREE.Mesh(geo, innerMat);
+    var i = new THREE.Mesh(geo, innerMat);
     i.position.set(x, y, z); i.rotation.y = ry || 0;
     bag.add(i);
   }
@@ -4325,16 +4459,16 @@ function runBag3D(THREE, cv, box, done){
   wall(new THREE.PlaneGeometry(BD, BH), -BW / 2, 0, 0, -Math.PI / 2);
   wall(new THREE.PlaneGeometry(BD, BH), BW / 2, 0, 0, Math.PI / 2);
 
-  const bottom = new THREE.Mesh(new THREE.PlaneGeometry(BW, BD), outerMat);
+  var bottom = new THREE.Mesh(new THREE.PlaneGeometry(BW, BD), outerMat);
+  bottom.castShadow = true; bottom.receiveShadow = true;
   bottom.rotation.x = -Math.PI / 2;
   bottom.position.y = -BH / 2;
-  bottom.castShadow = true; bottom.receiveShadow = true;
   bag.add(bottom);
 
   /* rope handles */
-  const handles = [];
+  var handles = [];
   function handle(z) {
-    const pts = [
+    var pts = [
       new THREE.Vector3(-0.24, BH / 2 - 0.015, z),
       new THREE.Vector3(-0.25, BH / 2 + 0.16, z + 0.01),
       new THREE.Vector3(-0.16, BH / 2 + 0.30, z + 0.015),
@@ -4343,8 +4477,8 @@ function runBag3D(THREE, cv, box, done){
       new THREE.Vector3(0.25, BH / 2 + 0.16, z + 0.01),
       new THREE.Vector3(0.24, BH / 2 - 0.015, z)
     ];
-    const curve = new THREE.CatmullRomCurve3(pts);
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.019, 8, false), ropeMat);
+    var curve = new THREE.CatmullRomCurve3(pts);
+    var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.019, 8, false), ropeMat);
     tube.castShadow = true;
     tube.geometry.translate(0, -(BH / 2 - 0.015), -z);
     tube.position.set(0, BH / 2 - 0.015, z);
@@ -4357,7 +4491,7 @@ function runBag3D(THREE, cv, box, done){
   /* handle holes on the front and back */
   [-1, 1].forEach(function (side) {
     [-0.24, 0.24].forEach(function (x) {
-      const h = new THREE.Mesh(new THREE.CircleGeometry(0.021, 16), holeMat);
+      var h = new THREE.Mesh(new THREE.CircleGeometry(0.021, 16), holeMat);
       h.position.set(x, BH / 2 - 0.03, side * (BD / 2 + 0.002));
       if (side < 0) h.rotation.y = Math.PI;
       bag.add(h);
@@ -4365,10 +4499,10 @@ function runBag3D(THREE, cv, box, done){
   });
 
   /* chrome OMEN emblem printed on the front */
-  const logoTex = new THREE.TextureLoader().load(HERO_LOGO);
+  var logoTex = new THREE.TextureLoader().load(HERO_LOGO);
   logoTex.colorSpace = THREE.SRGBColorSpace;
   logoTex.anisotropy = 8;
-  const logo = new THREE.Mesh(
+  var logo = new THREE.Mesh(
     new THREE.PlaneGeometry(0.46, 0.46),
     new THREE.MeshStandardMaterial({ map: logoTex, transparent: true, alphaTest: 0.02, roughness: 0.34, metalness: 0.55 })
   );
@@ -4377,7 +4511,7 @@ function runBag3D(THREE, cv, box, done){
 
   /* lights */
   scene.add(new THREE.HemisphereLight(0xffffff, 0x24242c, 0.38));
-  const key = new THREE.DirectionalLight(0xffffff, 3.1);
+  var key = new THREE.DirectionalLight(0xffffff, 3.1);
   key.position.set(-2.4, 3.6, 3.2);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
@@ -4387,19 +4521,22 @@ function runBag3D(THREE, cv, box, done){
   key.shadow.radius = 6;
   key.shadow.bias = -0.0012;
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xbcd0ff, 0.45);
+  var fill = new THREE.DirectionalLight(0xbcd0ff, 0.45);
   fill.position.set(3.2, 0.8, -2.2);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffffff, 1.1);
+  var rim = new THREE.DirectionalLight(0xffffff, 1.1);
   rim.position.set(2.4, 1.8, -3.2);
   scene.add(rim);
 
   /* soft contact shadow under the bag */
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.ShadowMaterial({ opacity: 0.5, color: 0x000000 }));
+  var floor = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.ShadowMaterial({ opacity: 0.5, color: 0x000000 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = BASE_Y - BH / 2 - 0.005;
   floor.receiveShadow = true;
   scene.add(floor);
+
+    window.__bagKit = { THREE: THREE, renderer: renderer, scene: scene, camera: camera, bag: bag, handles: handles, floor: floor, W: W, H: H };
+  }
 
   /* the bag sits on the ground; the piece folds into its mouth */
   const itemEl = box.querySelector(".bf-item");
@@ -4419,7 +4556,8 @@ function runBag3D(THREE, cv, box, done){
   const t0 = performance.now();
   function frame(now) {
     const t = (now - t0) / 1000;
-    if (t > 3.1) { done(); return; }
+    if (warm) { if (t > 0.25) { done(); return; } }
+    else if (t > 3.1) { done(); return; }
     const inE = Math.min(1, t / 0.28);
     const ie = 1 - Math.pow(1 - inE, 3);
     /* the piece lands in the bag at about 1.05s */
@@ -4448,6 +4586,29 @@ function runBag3D(THREE, cv, box, done){
   }
   requestAnimationFrame(frame);
 }
+
+/* v75 — build the 3D bag quietly after load so the first Add to bag is instant */
+function warmBag3D(){
+  if (window.__bagKit || window.__bagWarm) return;
+  window.__bagWarm = true;
+  import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js")
+    .then(function(T){
+      var box = document.createElement("div");
+      box.className = "bag3d";
+      box.style.visibility = "hidden";
+      var cv = document.createElement("canvas");
+      box.appendChild(cv);
+      document.body.appendChild(box);
+      try {
+        runBag3D(T, cv, box, function(){}, true);
+        window.__bagKit.THREE = T;
+        window.__bagBox = box;
+      } catch (e) { try { box.remove(); } catch (e2) {} }
+      window.__bagWarm = false;
+    })
+    .catch(function(){ window.__bagWarm = false; });
+}
+window.addEventListener("load", function(){ setTimeout(warmBag3D, 1400); });
 
 /* fallback: the photo bag, used if the 3D library can't load */
 function bagFlyPhoto(){
