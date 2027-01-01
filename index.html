@@ -3661,7 +3661,10 @@ window.addEventListener("appinstalled", () => { deferredPrompt = null; showInsta
   const b = $("#btnInstall");
   if (b) b.addEventListener("click", omenInstall);
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    /* v70 — never let the HTTP cache hand us an old sw.js */
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => {
+      if (r) { try { r.update(); } catch (e) {} }
+    }).catch(() => {});
   }
 })();
 

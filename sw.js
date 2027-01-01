@@ -1,5 +1,5 @@
 /* OMEN app shell — bump CACHE when index.html changes */
-const CACHE = "omen-v69";
+const CACHE = "omen-v70";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "logo.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -24,7 +24,8 @@ self.addEventListener("fetch", e => {
 
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req)
+      /* v70 — always ask the network, never the HTTP cache, so a fresh upload shows at once */
+      fetch(new Request(req.url, { cache: "no-store", credentials: "same-origin" }))
         .then(res => {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put("index.html", copy)).catch(() => {});
