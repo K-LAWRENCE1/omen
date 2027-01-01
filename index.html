@@ -1700,34 +1700,36 @@ body .hero-points span,body .ic,body .fav{
     linear-gradient(180deg,rgba(255,255,255,.97) 0,rgba(255,255,255,.5) 6%,rgba(255,255,255,0) 34%),
     radial-gradient(52% 46% at 26% 12%,rgba(255,255,255,.99) 0,rgba(255,255,255,.5) 60%,rgba(255,255,255,0) 100%),
     radial-gradient(circle at 82% 24%,rgba(255,255,255,.95) 0 2px,rgba(255,255,255,0) 7px),
-    linear-gradient(118deg,rgba(255,150,205,.36) 0,rgba(150,205,255,.32) 34%,rgba(170,255,225,.26) 60%,rgba(255,240,165,.36) 100%),
+    linear-gradient(118deg,rgba(255,150,205,.42) 0,rgba(150,205,255,.4) 25%,rgba(170,255,225,.34) 50%,rgba(255,240,165,.42) 75%,rgba(255,150,205,.42) 100%),
     linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 58%),
     linear-gradient(155deg,rgba(255,255,255,.5),rgba(255,255,255,.14) 55%,rgba(255,255,255,.4));
-  background-size:100% 100%,100% 100%,100% 100%,100% 100%,300% 300%,100% 100%;
-  background-position:0 0,0 0,0 0,0 0,-130% 0,0 0;
+  background-size:100% 100%,100% 100%,100% 100%,320% 320%,300% 300%,100% 100%;
+  background-position:0 0,0 0,0 0,0% 0%,-130% 0,0 0;
   background-repeat:no-repeat;
   animation:glassSweepPill 6.5s linear infinite;
 }
+/* v76 — the rainbow layer itself slides/changes colour, not only the white streak */
 @keyframes glassSweepPill{
-  0%{background-position:0 0,0 0,0 0,0 0,-130% 0,0 0}
-  60%{background-position:0 0,0 0,0 0,0 0,230% 0,0 0}
-  100%{background-position:0 0,0 0,0 0,0 0,230% 0,0 0}
+  0%{background-position:0 0,0 0,0 0,0% 0%,-130% 0,0 0}
+  60%{background-position:0 0,0 0,0 0,100% 100%,230% 0,0 0}
+  100%{background-position:0 0,0 0,0 0,100% 100%,230% 0,0 0}
 }
 body .btn.solid,body .btn.wa{
   background-image:
     radial-gradient(130% 160% at 20% -30%,rgba(255,255,255,.6),rgba(255,255,255,.12) 42%,rgba(255,255,255,0) 74%),
-    linear-gradient(118deg,rgba(255,140,205,.32),rgba(120,190,255,.32) 34%,rgba(140,255,215,.26) 60%,rgba(255,236,150,.32)),
+    linear-gradient(118deg,rgba(255,140,205,.42) 0,rgba(120,190,255,.42) 25%,rgba(140,255,215,.36) 50%,rgba(255,236,150,.42) 75%,rgba(255,140,205,.42) 100%),
     linear-gradient(105deg,rgba(255,255,255,0) 44%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 56%),
     linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.24));
-  background-size:100% 100%,100% 100%,300% 300%,100% 100%;
-  background-position:0 0,0 0,-130% 0,0 0;
+  background-size:100% 100%,320% 320%,300% 300%,100% 100%;
+  background-position:0 0,0% 0%,-130% 0,0 0;
   background-repeat:no-repeat;
   animation:glassSweepBtn 6s linear infinite;
 }
+/* v76 — the rainbow layer itself slides/changes colour, not only the white streak */
 @keyframes glassSweepBtn{
-  0%{background-position:0 0,0 0,-130% 0,0 0}
-  60%{background-position:0 0,0 0,230% 0,0 0}
-  100%{background-position:0 0,0 0,230% 0,0 0}
+  0%{background-position:0 0,0% 0%,-130% 0,0 0}
+  60%{background-position:0 0,100% 100%,230% 0,0 0}
+  100%{background-position:0 0,100% 100%,230% 0,0 0}
 }
 @media(prefers-reduced-motion:reduce){
   body .chip,body .size-opt,body .qty,body .btn.ghost,body .crumb,body .sr-row,
@@ -4333,6 +4335,7 @@ function bagFly(id){
       box.insertBefore(it, box.firstChild);
     }
     box.style.visibility = "visible";
+    box.style.opacity = "1";
     const done = function(){
       window.__bagBusy = false;
       box.style.visibility = "hidden";
@@ -4361,6 +4364,9 @@ function runBag3D(THREE, cv, box, done, warm){
   var K = window.__bagKit, reuse = !!(K && K.THREE === THREE);
   if (reuse) {
     var renderer = K.renderer, scene = K.scene, camera = K.camera, bag = K.bag, handles = K.handles, floor = K.floor;
+    /* v76 — the bag's geometry numbers live inside the build branch; pull them back so the reused bag isn't NaN */
+    var CAMZ = K.CAMZ, CAMY = K.CAMY, BW = K.BW, BH = K.BH, BD = K.BD, BASE_Y = K.BASE_Y;
+    var CAMX = -0.34 * (CAMZ * Math.tan(16 * Math.PI / 180) * (W / H));
     try { if (cv && cv.parentNode) cv.parentNode.removeChild(cv); } catch (e) {}
     box.appendChild(renderer.domElement);
     if (K.W !== W || K.H !== H) {
@@ -4535,7 +4541,7 @@ function runBag3D(THREE, cv, box, done, warm){
   floor.receiveShadow = true;
   scene.add(floor);
 
-    window.__bagKit = { THREE: THREE, renderer: renderer, scene: scene, camera: camera, bag: bag, handles: handles, floor: floor, W: W, H: H };
+    window.__bagKit = { THREE: THREE, renderer: renderer, scene: scene, camera: camera, bag: bag, handles: handles, floor: floor, W: W, H: H, BW: BW, BH: BH, BD: BD, BASE_Y: BASE_Y, CAMX: CAMX, CAMY: CAMY, CAMZ: CAMZ };
   }
 
   /* the bag sits on the ground; the piece folds into its mouth */
