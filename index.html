@@ -1098,7 +1098,7 @@ body .card,body .ord-card,body .rev-card,body .combo-card,body .rw-card,body .ad
   -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
   -webkit-mask:url(#biMask);mask:url(#biMask)}
 @keyframes biDrift{0%{background-position:0% 0%}100%{background-position:100% 100%}}
-.bi-wordg{transform-box:fill-box;transform-origin:center;animation:biWordIn .52s cubic-bezier(.2,.9,.25,1) both}
+.bi-line{letter-spacing:.01em;fill:#1c1c1e}\n.bi-bot{fill:#55504a}\n.bi-wordg{transform-box:fill-box;transform-origin:center;animation:biWordIn .52s cubic-bezier(.2,.9,.25,1) both}
 @keyframes biWordIn{0%{transform:scale(.86)}100%{transform:scale(1)}}
 .bagintro.out{animation:biOut .45s ease-in forwards}
 @keyframes biOut{to{opacity:0}}
@@ -2861,94 +2861,97 @@ function goRoute(hash){
   if (overlay.classList.contains("open")) { lastFocus = null; closeSheet(); }
   if (location.hash === hash) renderRoute(); else location.hash = hash;
 }
-/* v55 — OMEN letters filled with the bag, opening into the bag page */
+/* v68 — HALE-style intro: cream page, giant OMEN word filled with the drops */
 function playBagIntro(){
   if (window.__biBusy) return false;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   window.__biBusy = true;
   var W = window.innerWidth, H = window.innerHeight;
-  var FS = Math.min(W * 0.36, 260);
+  var FS = Math.min(W * 0.40, 300);
+  var BASE = Math.round(H * 0.60);
+  var LINE = Math.max(13, Math.min(W * 0.05, 21));
+
+  /* the picture that lives inside the letters: a wall of the drops */
+  var cols = 4, tw = W / cols, rows = Math.ceil(H / tw) + 2;
+  var ps = (CONFIG.products || []);
+  var tiles = "";
+  for (var r = -1; r < rows; r++){
+    for (var c = -1; c < cols + 1; c++){
+      if (!ps.length) break;
+      var p = ps[(((r + cols) * cols + (c + cols)) % ps.length + ps.length) % ps.length];
+      var s = garmentArt(p);
+      var inner = s.slice(s.indexOf(">") + 1, s.lastIndexOf("</svg>"));
+      var x = Math.round(c * tw), y = Math.round(r * tw), sz = Math.ceil(tw) + 1;
+      tiles += '<g><rect x="' + x + '" y="' + y + '" width="' + sz + '" height="' + sz + '" fill="' + (p.color || "#e8e2d5") + '"/>' +
+               '<svg x="' + x + '" y="' + y + '" width="' + sz + '" height="' + sz + '" viewBox="14 14 172 172" preserveAspectRatio="xMidYMid meet">' + inner + '</svg></g>';
+    }
+  }
+
   var el = document.createElement("div");
   el.className = "bagintro";
   el.setAttribute("aria-hidden", "true");
-  /* the sheet + the letter holes live inside one SVG, so the mask works on iOS too */
   el.innerHTML =
     '<svg class="bi-sheet" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" width="' + W + '" height="' + H + '">' +
       '<defs>' +
-        '<linearGradient id="biSheet" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0" stop-color="#ffb0c4"/>' +
-          '<stop offset="0.30" stop-color="#eef4ff"/>' +
-          '<stop offset="0.62" stop-color="#c9fdef"/>' +
-          '<stop offset="1" stop-color="#ffe6bd"/>' +
-        '</linearGradient>' +
         '<mask id="biMask" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '">' +
-          '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>' +
+          '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#000000"/>' +
           '<g id="biMaskWord">' +
-            '<g class="bi-wordg" fill="#000000" font-family="Bungee, Arial Black, Impact, sans-serif" font-size="' + FS + '" letter-spacing="' + (-0.02 * FS) + '">' +
-              '<text id="biWord" x="' + (W / 2) + '" y="' + (H * 0.62) + '" text-anchor="middle">OMEN</text>' +
-            '</g>' +
+            '<text id="biWord" x="' + (W / 2) + '" y="' + BASE + '" text-anchor="middle" fill="#ffffff" font-family="Bungee, Arial Black, Impact, sans-serif" font-size="' + FS + '" letter-spacing="' + (-0.02 * FS) + '">OMEN</text>' +
           '</g>' +
-          '<rect id="biHole" x="0" y="0" width="0" height="0" rx="30" fill="#000000"/>' +
         '</mask>' +
       '</defs>' +
-      '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#biSheet)" mask="url(#biMask)"/>' +
-      '<g id="biEdgeWord">' +
-      '<text class="bi-edge" x="' + (W / 2) + '" y="' + (H * 0.62) + '" text-anchor="middle" font-family="Bungee, Arial Black, Impact, sans-serif" font-size="' + FS + '" letter-spacing="' + (-0.02 * FS) + '" fill="none" stroke="rgba(19,19,21,.42)" stroke-width="2.5">OMEN</text>' +
-      '</g>' +
+      '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#f4f1ea"/>' +
+      '<g mask="url(#biMask)"><g id="biStrip">' + tiles + '</g></g>' +
+      '<text id="biTop" class="bi-line" x="' + (W / 2) + '" y="' + (BASE - FS) + '" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="' + LINE + '">Wear it once.</text>' +
+      '<text id="biBot" class="bi-line bi-bot" x="' + (W / 2) + '" y="' + (BASE + FS * 0.5) + '" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="' + LINE + '" font-style="italic">Omen forever.</text>' +
     '</svg>';
   document.body.appendChild(el);
 
-  var hole = el.querySelector("#biHole");
   var word = el.querySelector("#biWord");
-  var edgeEl = el.querySelector(".bi-edge");
-  /* v67 — fit the word to the screen width so no letter is cut off */
-  function sizeWord(fs){
+  var topEl = el.querySelector("#biTop"), botEl = el.querySelector("#biBot");
+  var zMask = el.querySelector("#biMaskWord");
+  var strip = el.querySelector("#biStrip");
+  function fitWord(fs){
     word.setAttribute("font-size", fs.toFixed(2));
     word.setAttribute("letter-spacing", (-0.02 * fs).toFixed(2));
-    if (edgeEl){
-      edgeEl.setAttribute("font-size", fs.toFixed(2));
-      edgeEl.setAttribute("letter-spacing", (-0.02 * fs).toFixed(2));
-    }
   }
-  sizeWord(FS);
+  fitWord(FS);
   try {
     var bw = word.getBBox().width;
-    if (bw > 0) { FS = FS * ((W * 0.86) / bw); sizeWord(FS); }
+    if (bw > 0) { FS = FS * ((W * 0.90) / bw); fitWord(FS); }
   } catch (e) {}
-  var o;
-  try {
-    var ext = word.getExtentOfChar(0);
-    o = { x: ext.x - 8, y: ext.y - 10, w: ext.width + 16, h: ext.height + 20 };
-  } catch (err) {
-    o = { x: W * 0.1, y: H * 0.44, w: W * 0.2, h: H * 0.12 };
-  }
-  hole.setAttribute("x", o.x); hole.setAttribute("y", o.y);
-  hole.setAttribute("width", o.w); hole.setAttribute("height", o.h);
+  topEl.setAttribute("y", (BASE - FS * 0.92).toFixed(1));
+  botEl.setAttribute("y", (BASE + FS * 0.46).toFixed(1));
 
-  /* the letter O widens until the page behind fills the screen */
-  var zMask = el.querySelector("#biMaskWord"), zEdge = el.querySelector("#biEdgeWord");
+  /* the wall of drops drifts under the letters */
+  var tp0 = (window.performance && performance.now) ? performance.now() : Date.now();
+  (function drift(now){
+    if (!document.body.contains(el)) return;
+    var pr = Math.min(1, (now - tp0) / 2400);
+    strip.setAttribute("transform", "translate(" + (-W * 0.16 + W * 0.32 * pr).toFixed(1) + ",0)");
+    if (pr < 1) requestAnimationFrame(drift);
+  })(tp0);
+
+  /* then the word zooms up and the bag page comes through */
   setTimeout(function(){
-    var t0 = (window.performance && performance.now) ? performance.now() : Date.now(), dur = 700;
-    var cx = o.x + o.w / 2, cy = o.y + o.h / 2;
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now(), dur = 780;
+    var cx = W / 2, cy = BASE - FS * 0.36;
     function step(now){
       var pr = Math.min(1, (now - t0) / dur);
       var e = pr < .5 ? 4 * pr * pr * pr : 1 - Math.pow(-2 * pr + 2, 3) / 2;
-      hole.setAttribute("x", o.x + (0 - o.x) * e);
-      hole.setAttribute("y", o.y + (0 - o.y) * e);
-      hole.setAttribute("width", o.w + (W - o.w) * e);
-      hole.setAttribute("height", o.h + (H - o.h) * e);
-      hole.setAttribute("rx", 30 * (1 - e));
-      /* the letters ride the zoom out, they do not sit still */
-      var z = 1 + 2.6 * e;
-      var tr = "translate(" + cx + "," + cy + ") scale(" + z.toFixed(3) + ") translate(" + (-cx) + "," + (-cy) + ")";
-      if (zMask) zMask.setAttribute("transform", tr);
-      if (zEdge) zEdge.setAttribute("transform", tr);
+      var z = 1 + 2.7 * e;
+      zMask.setAttribute("transform", "translate(" + cx + "," + cy + ") scale(" + z.toFixed(3) + ") translate(" + (-cx) + "," + (-cy) + ")");
+      if (pr > 0.6) { try { el.style.opacity = (1 - (pr - 0.6) / 0.4).toFixed(3); } catch (err) {} }
       if (pr < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
-  }, 620);
-  setTimeout(function(){ el.classList.add("out"); }, 1300);
-  setTimeout(function(){ try { el.remove(); } catch (e) {} if (el.parentNode) el.parentNode.removeChild(el); window.__biBusy = false; }, 1720);
+  }, 700);
+
+  setTimeout(function(){
+    try { el.remove(); } catch (e) {}
+    if (el.parentNode) el.parentNode.removeChild(el);
+    window.__biBusy = false;
+  }, 2000);
   return true;
 }
 function bagIntroThen(go){
